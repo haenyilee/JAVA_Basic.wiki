@@ -26,7 +26,6 @@ class C extends A
 }
 ```
 
-
 - 내부클래스
 
 
