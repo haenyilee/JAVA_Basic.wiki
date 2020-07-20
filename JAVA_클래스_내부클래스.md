@@ -4,8 +4,6 @@
 
 ## 익명의 클래스
 - 형식
-
-
 ````java
 class A
 {
@@ -26,11 +24,8 @@ class C extends A
 }
 ```
 
-
 - 내부클래스
-
-
-````java
+```java
 class A
 {
     class B
