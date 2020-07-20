@@ -24,7 +24,7 @@ class C extends A
 }
 ```
 
-- 내부클래스
+## 내부클래스
 
 ```java
 class A
