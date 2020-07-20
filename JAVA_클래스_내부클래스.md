@@ -23,22 +23,3 @@ class C extends A
     }
 }
 ```
-
-## 내부클래스
-
-```java
-class A
-{
-    class B
-    {
-    }
-}
-B b = new B(); // 사용할 수 없다.
-A.B.C 
-
-class C
-{
-    B b = new B(); // 사용 불가
-    A.B b;
-}
-```
