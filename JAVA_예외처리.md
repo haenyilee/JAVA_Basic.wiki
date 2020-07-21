@@ -93,3 +93,9 @@ finally{에러가 발생하든, 발생하지 않든 무조건 수행되는 문�
 
 #### 예외처리의 계층구조
 ![](https://madplay.github.io/img/post/2019-03-02-java-checked-unchecked-exceptions-1.png)
+
+
+## 2. 예외회피
+- 목적
+1. 예측
+2. 
