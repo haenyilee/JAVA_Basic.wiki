@@ -32,6 +32,25 @@
 ||ClassNotFoundException(클래스 이름)|NullPointException(메모리할당 안함)|
 |||ClassCastException|
 
+## 예외처리의 계층구조
+![](https://joswlv.github.io/images/java-exception-handling-class-hierarchy-diagram.jpg)
+![](https://t1.daumcdn.net/cfile/tistory/996116375B30B71404)
+
+### RuntimeException의 종류
+> RunTimeException은 생략이 가능하다!
+
+- ArithmeticException:  정수를 0으로 나누었을 경우
+- ArrayStoreException: 배열 유형이 허락하지 않는 객체를 객체를 배열에 저장하려는 경우
+- ArrayIndexOutOfBoundsException: 배열을 참조하는 인덱스가 잘못된 경우
+- ClassCastException: 적절치 못하게 Class를 형 변환하는 경우
+- NullPointerException: 널(null) 객체를 참조했을 경우
+- NegativeArraySizeException: 배열의 크기가 음수인 경우
+- NoClassDefFoundException: 클래스를 찾을 수 없는 경우
+- OutOfMemoryException: 사용 가능한 메모리가 없는 경우
+- IndexOutOfBoundsException: 객체의 범위를 벗어난 색인(Index)를 사용하는 경우
+- IllegalArgumentException: 메서드에 유형이 일치하지 않는 매개변수를 전달하는 경우
+- IllegalMonitorStateException: 스레드가 스레드에 속하지 않는 객체를 모니터 하려고 기다리는 경우
+- IllegalStateException: 적절하지 않은 때에 메서드를 호출하는 경우
 
 ## 예외처리의 방법
 |예외복구 | 예외회피 |임의발생 | 사용자정의|
@@ -41,8 +60,8 @@
 |예외처리 순서 중요|예외처리 순서X|||
 
 **1. 예외복구 : 점프 , 프로그래머가 예외가 발생한 경우 직접 처리하여 정상상태를 유지하는 것(직접처리)**
-**2. 예외회피 : 다른메소드로 전송해서 시스템에 의해서 처리하는 것(간접처리)**
-3. 임의발생 : 테스트용
+**2. 예외회피 : 다른메소드로 전송해서 시스템에 의해서 처리하는 것(간접처리)**  
+3. 임의발생 : 테스트용  
 4. 사용자 정의 예외 : 자바라이브러리에서 전체 에러를 지원하지 않는 경우
 
 ## 1. 예외복구
@@ -95,21 +114,7 @@ finally{에러가 발생하든, 발생하지 않든 무조건 수행되는 문�
 ![](https://joswlv.github.io/images/java-exception-handling-class-hierarchy-diagram.jpg)
 ![](https://t1.daumcdn.net/cfile/tistory/996116375B30B71404)
 
-### RuntimeException의 종류
 > RunTimeException은 생략이 가능하다!
-
-- ArithmeticException:  정수를 0으로 나누었을 경우
-- ArrayStoreException: 배열 유형이 허락하지 않는 객체를 객체를 배열에 저장하려는 경우
-- ArrayIndexOutOfBoundsException: 배열을 참조하는 인덱스가 잘못된 경우
-- ClassCastException: 적절치 못하게 Class를 형 변환하는 경우
-- NullPointerException: 널(null) 객체를 참조했을 경우
-- NegativeArraySizeException: 배열의 크기가 음수인 경우
-- NoClassDefFoundException: 클래스를 찾을 수 없는 경우
-- OutOfMemoryException: 사용 가능한 메모리가 없는 경우
-- IndexOutOfBoundsException: 객체의 범위를 벗어난 색인(Index)를 사용하는 경우
-- IllegalArgumentException: 메서드에 유형이 일치하지 않는 매개변수를 전달하는 경우
-- IllegalMonitorStateException: 스레드가 스레드에 속하지 않는 객체를 모니터 하려고 기다리는 경우
-- IllegalStateException: 적절하지 않은 때에 메서드를 호출하는 경우
 
 ## 2. 예외회피
 > 간접적으로 예외를 처리하는 방식
