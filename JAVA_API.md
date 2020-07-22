@@ -1,0 +1,194 @@
+# 기본문법
+- 변수
+- 연산자
+- 제어문
+- 메소드
+- 클래스(변수 메소드)
+- 상속
+- 캡슐화
+- 다형성(오버라이딩)
+- 인터페이스
+- 익명의 클래스
+- 예외처리
+
+# 자바 API
+![](https://4.bp.blogspot.com/-GxunHEBiBmI/U6bst9SZh3I/AAAAAAAAAWY/LmU09gJrXu8/s1600/package+in+java.png)
+> **API 공부해야 할 것**
+> 1. 매개변수
+> 2. 결과값
+> 3. 메소드명
+> 4. 용도
+> 5. 오버라이딩(내 프로그램에 맞게 변형) ★
+
+## import를 붙일까? 말까?
+> import사용하는 방법
+```java
+import java.util.*;
+```
+> import를 사용하지 않는 방법
+```java
+java.util.Date date=new java.util.Date();
+javax.swing.JFrame f= new javax.swing.JFrame();
+```
+## 자바 패키지 구조
+![](https://slidesplayer.org/slide/11513405/62/images/25/%EC%9E%90%EB%B0%94+%ED%8C%A8%ED%82%A4%EC%A7%80+%EA%B5%AC%EC%A1%B0+java+applet+awt+beans+io+lang+math+net+nio+rmi+security+sql.jpg)
+
+## 1. java.lang
+![](https://t1.daumcdn.net/cfile/tistory/2255EF495696F9372F)
+
+- 자바모든 클래스가 상속받는 클래스이기 때문에 import붙이지 않음
+
+### 1.1 Object 
+
+#### Object의 특징
+- 모든 데이터형 포함하는 최상위 클래스
+
+```java
+class A
+Object obj=new A();
+Object obj=10.5;
+Object[] obj = {new A(), 10.5, 100, 'A',"Hello"};
+double[] d={10.5,'A',100,10.5F};
+```
+
+- 모든 클래스에 상속을 내리는 클래스
+  - Object가 가지고 있는 모든 기능을 사용할 수 있음
+
+#### Object의 주요 기능(메소드)
+##### clone() => prototype
+- 복제 : 똑같은 메모리가 하나 더 생기는 것
+```java
+class A
+{
+  int aa=10;
+}
+
+A a = new A();
+A e=c.clone(); // 다른 저장 장소 , 동일한 값을 가지게 됨
+
+```
+
+- 참조 : 똑같은 메모리 주소를 공유하는 것, 별칭을 주는 행위라고 볼 수 있음
+```java
+class A
+{
+  int aa=10;
+}
+
+A a = new A();
+A b = a; // 동일한 저장 장소 , 동일한 값을 가지게 됨
+```
+
+> (참고) 상속의 2가지 방법
+> 1. extends : 클래스로부터 상속 , 단일상속
+> 2. implements : interface로 부터 상속 , 다중상속
+
+> **this와 super**
+```java
+class A
+{
+	int a=10;
+}
+
+class B extends A
+{
+	// A를 상속 : a값 갖게됨
+	public B()
+	{
+		this.a=100; // class B의 int a;
+		super.a=200; // class A의 int a;
+	}
+}
+```
+
+> **클래스 생성 방법**
+> 1. new : 처음부터 시작, 중간에 값이 변해도 처음값을 가져옴
+> 2. 참조 : 클래스를 매개변수로 전송, 메소드를 통해서 전송할 때 자주 나옴
+> 3. 복제 : 변경된 것부터 시작됨 , 초기값이 아닌 변경된 값을 가져옴
+
+- 매개변수 : Object clone()
+
+##### toString()
+> 클래스 객체를 문자열로 변환
+
+- 매개변수 : string toStirng()
+
+
+##### finalize()
+
+
+##### equals()
+
+
+
+### 1.2. String
+
+### 1.3. StringBuffer
+
+### 1.4. System
+- gc
+
+### 1.5. Math
+- Math.random
+- Math.ceil : 올림함수
+
+### 1.6. Wrapper
+> 모든 데이터형을 사용하기 쉽게 클래스로 변경해줌
+
+#### 유형
+- Double => double
+- Byte => byte
+- Integer => int
+- Boolean => boolean
+
+#### 박싱과 언박싱
+
+- 박싱
+```java
+Integer i = 10;
+```
+
+- 언박싱
+```java
+Integer i = new Integer(100);
+int k=i;
+```
+
+## java.util
+
+### Scanner
+- 도스창에서만 사용
+- 문법 처리할 때만 사용
+
+### Date ★
+- 시스템 시간
+### Calendar ★
+- 시스템 시간
+
+### StringToknizer
+- split과 유사
+  - 배열을 잘라주는 것이 아님
+- 단어별로 잘라주는 기능
+
+### Collection ★
+- 배열을 대처
+- list, set, map
+![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile8.uf.tistory.com%2Fimage%2F25068A3957A85E69226E25)
+
+## java.net
+
+### URL
+### ServerSocket
+- 전화기
+- 서버 연결할 때 쓰는 것
+### Socket
+- 클라이언트 연결할 때 쓰는 것
+
+## java.io
+### 입출력
+- 메모리 입출력 : output, input
+- 파일 입출력 ★
+- 네트워크 입출력
+
+## SQL
+> 데이터베이스 연결
