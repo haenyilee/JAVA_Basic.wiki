@@ -152,21 +152,37 @@ public class MainClass5 {
 
 
 # 1.2. String
+## 1.2.1 String.trim()
+## 1.2.2 String.substring()
+## 1.2.3 String.length()
+## 1.2.4 String.indexOf()
+## 1.2.5 String.lastIndexOf()
+## 1.2.6 String.equals()
+## 1.2.7 String.valueOf()
+## 1.2.8 String.contains()
+## 1.2.9 String.startsWith()
+## 1.2.10 String.endWith()
+## 1.2.11 String.replace()
 
 # 1.3. StringBuffer
+> 빠른 속도로 문자열 결합시켜줌  
+## 1.3.1 StringBuffer.append()
 
 # 1.4. System
-## gc(가비지컬렉션)
-> 메모리 해제하기
+## 1.4.1. System.println()
+## 1.4.2. System.exit()
+## 1.4.3. System.gc
+> "가비지컬렉션"  메모리 해제하기
+
+
 
 # 1.5. Math
-- Math.random
-- Math.ceil : 올림함수
+## 1.5.1 Math.random
+## 1.5.2 Math.ceil
+> 올림함수  페이지 나눌 때 주로 사용함
 
 # 1.6. Wrapper
 > 모든 데이터형을 사용하기 쉽게 클래스로 변경해줌
-
-# 1.7. Thread
 
 #### 유형
 - Double => double
@@ -186,6 +202,9 @@ Integer i = 10;
 Integer i = new Integer(100);
 int k=i;
 ```
+# 1.7. Thread
+## 1.7.1 Thread.start()
+## 1.7.2 Thread.run()
 
 # java.util
 
