@@ -20,7 +20,7 @@
 > 4. 용도
 > 5. 오버라이딩(내 프로그램에 맞게 변형) ★
 
-## import를 붙일까? 말까?
+# import
 > import사용하는 방법
 ```java
 import java.util.*;
@@ -54,8 +54,8 @@ double[] d={10.5,'A',100,10.5F};
 - 모든 클래스에 상속을 내리는 클래스
   - Object가 가지고 있는 모든 기능을 사용할 수 있음
 
-### Object의 주요 기능(메소드)
-### clone() => prototype
+# Object의 주요 기능(메소드)
+## clone() => prototype
 - 복제 : 똑같은 메모리가 하나 더 생기는 것
 ```java
 class A
@@ -110,13 +110,13 @@ class B extends A
 
 
 
-### toString()
+## toString()
 > 클래스 객체를 문자열로 변환
 
 - 매개변수 : string toStirng()
 
 
-### finalize()
+## finalize()
 > 소멸자 함수, 누적된 메모리가 해제되었는지 확인하는 기능
 
 ```java
@@ -147,8 +147,6 @@ public class MainClass5 {
 
 }
 ```
-### equals()
-
 
 
 # 1.2. String
@@ -184,7 +182,7 @@ public class MainClass5 {
 # 1.6. Wrapper
 > 모든 데이터형을 사용하기 쉽게 클래스로 변경해줌
 
-#### 유형
+## 유형
 - Double => double
 - Byte => byte
 - Integer => int
