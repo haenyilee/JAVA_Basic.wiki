@@ -30,7 +30,7 @@ import java.util.*;
 java.util.Date date=new java.util.Date();
 javax.swing.JFrame f= new javax.swing.JFrame();
 ```
-## 자바 패키지 구조
+# 자바 패키지 구조
 ![](https://slidesplayer.org/slide/11513405/62/images/25/%EC%9E%90%EB%B0%94+%ED%8C%A8%ED%82%A4%EC%A7%80+%EA%B5%AC%EC%A1%B0+java+applet+awt+beans+io+lang+math+net+nio+rmi+security+sql.jpg)
 
 ## 1. java.lang
@@ -38,9 +38,9 @@ javax.swing.JFrame f= new javax.swing.JFrame();
 
 - 자바모든 클래스가 상속받는 클래스이기 때문에 import붙이지 않음
 
-### 1.1 Object 
+## 1.1 Object 
 
-#### Object의 특징
+### Object의 특징
 - 모든 데이터형 포함하는 최상위 클래스
 
 ```java
@@ -54,8 +54,8 @@ double[] d={10.5,'A',100,10.5F};
 - 모든 클래스에 상속을 내리는 클래스
   - Object가 가지고 있는 모든 기능을 사용할 수 있음
 
-#### Object의 주요 기능(메소드)
-##### clone() => prototype
+### Object의 주요 기능(메소드)
+### clone() => prototype
 - 복제 : 똑같은 메모리가 하나 더 생기는 것
 ```java
 class A
@@ -108,31 +108,31 @@ class B extends A
 
 - 매개변수 : Object clone()
 
-##### toString()
+### toString()
 > 클래스 객체를 문자열로 변환
 
 - 매개변수 : string toStirng()
 
 
-##### finalize()
+### finalize()
+> 메모리가 호출될 때 
+
+### equals()
 
 
-##### equals()
 
+# 1.2. String
 
+# 1.3. StringBuffer
 
-### 1.2. String
-
-### 1.3. StringBuffer
-
-### 1.4. System
+# 1.4. System
 - gc
 
-### 1.5. Math
+# 1.5. Math
 - Math.random
 - Math.ceil : 올림함수
 
-### 1.6. Wrapper
+# 1.6. Wrapper
 > 모든 데이터형을 사용하기 쉽게 클래스로 변경해줌
 
 #### 유형
@@ -154,41 +154,41 @@ Integer i = new Integer(100);
 int k=i;
 ```
 
-## java.util
+# java.util
 
-### Scanner
+## Scanner
 - 도스창에서만 사용
 - 문법 처리할 때만 사용
 
-### Date ★
+## Date ★
 - 시스템 시간
-### Calendar ★
+## Calendar ★
 - 시스템 시간
 
-### StringToknizer
+## StringToknizer
 - split과 유사
   - 배열을 잘라주는 것이 아님
 - 단어별로 잘라주는 기능
 
-### Collection ★
+## Collection ★
 - 배열을 대처
 - list, set, map
 ![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile8.uf.tistory.com%2Fimage%2F25068A3957A85E69226E25)
 
-## java.net
+# java.net
 
-### URL
-### ServerSocket
+## URL
+## ServerSocket
 - 전화기
 - 서버 연결할 때 쓰는 것
-### Socket
+## Socket
 - 클라이언트 연결할 때 쓰는 것
 
-## java.io
-### 입출력
+# java.io
+## 입출력
 - 메모리 입출력 : output, input
 - 파일 입출력 ★
 - 네트워크 입출력
 
-## SQL
+# SQL
 > 데이터베이스 연결
