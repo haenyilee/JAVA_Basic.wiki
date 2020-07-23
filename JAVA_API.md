@@ -177,7 +177,7 @@ public class MainClass5 {
 
 
 # 1.2. String
-> 문자열은 주소다
+
 ### String클래스의 특징
 - String클래스 : char[]를 조작해서 사용하기 쉽게 만들어진 클래스
   - ```"Hello"```는 ```char[] c={'H','e','l','l','o'};```와 같다.
