@@ -196,8 +196,26 @@ System.out.println(s1==s3); // false. s3는 새로운 메모리 공간에 저장
 System.out.println(s1.equals(s2)); // true. 값이 같음
 System.out.println(s1.equals(s3)); // true. 값이 같음
 ```
+> 문자열은 주소다.
 
 - 상속되지 않으면 크기 비교 불가
+
+### String의 주요 메소드
+|---|---------|----------|
+|1| length() | 문자의 갯수|
+|2| trim()|좌우의 공백제거|
+|3| substring()|문자분해|
+|4|intdexOf()  lastIndexOf()|문자의 위치비교|
+|5|equals()|저장된 문자를 비교|
+|6-1|contains()|포함찾기|
+|6-2|startsWith()|시작찾기|
+|6-3|endsWith()|끝찾기|
+|7|valueOf()|static메소드  모든 기본형을 문자열로 변환  ** 공통으로 사용가능|
+
+```java
+String s1="Hello";
+String s2="Hello Java";
+```
 
 
 ## 1.2.1 String.trim()
