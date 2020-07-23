@@ -14,11 +14,11 @@
 # 자바 API
 ![](https://4.bp.blogspot.com/-GxunHEBiBmI/U6bst9SZh3I/AAAAAAAAAWY/LmU09gJrXu8/s1600/package+in+java.png)
 > **API 공부해야 할 것**
-> 1. 매개변수
-> 2. 결과값
-> 3. 메소드명
-> 4. 용도
-> 5. 오버라이딩(내 프로그램에 맞게 변형) ★
+1. 매개변수
+2. 결과값
+3. 메소드명
+4. 용도
+5. 오버라이딩(내 프로그램에 맞게 변형) ★
 
 # import
 > import사용하는 방법
@@ -201,6 +201,7 @@ System.out.println(s1.equals(s3)); // true. 값이 같음
 - 상속되지 않으면 크기 비교 불가
 
 ### String의 주요 메소드
+|no|메소드명|메소드 기능|
 |---|---------|----------|
 |1| length() | 문자의 갯수|
 |2| trim()|좌우의 공백제거|
@@ -210,69 +211,182 @@ System.out.println(s1.equals(s3)); // true. 값이 같음
 |6-1|contains()|포함찾기|
 |6-2|startsWith()|시작찾기|
 |6-3|endsWith()|끝찾기|
-|7|valueOf()|static메소드  모든 기본형을 문자열로 변환  ** 공통으로 사용가능|
+|7|valueOf()|static메소드,모든 기본형을 문자열로 변환,공통으로 사용가능|
 
 ```java
 String s1="Hello";
+s1.length();  // 문자열별로 사용
 String s2="Hello Java";
+String.valueOf(); // static이기 때문에 클래스 사용 가능
 ```
 
 
-## 1.2.1 String.trim()
-## 1.2.2 String.substring()
+## 1.2.1 trim()
+> 좌우 공백 제거
+```java
+String s = "background-image: url(' https://mp-seoul.jpg');";
+
+String temp= s.substring(s.indexOf("'")+1,s.lastIndexOf("'"));
+System.out.println(temp.trim()); // https://mp-seoul.jpg
+```
+
+## 1.2.2 substring()
+> 문자열 자르기
+
+```java
+String s="0123456789";
+
+String temp = s.substring(3,5);
+System.out.println(temp); // 34
+```
 ## 1.2.3 String.length()
 ## 1.2.4 String.indexOf()
 ## 1.2.5 String.lastIndexOf()
-## 1.2.6 String.equals()
+```java
+String s = "background-image: url('https://mp-seoul.jpg');";
+
+String temp= s.substring(s.indexOf("'")+1,s.lastIndexOf("'"));
+System.out.println(temp); // https://mp-seoul.jpg
+```
+## 1.2.6 equals()
+
+|equals|equalsIgnoreCase|
+|------|-----------------|
+|대소문자 구분|대소문자 구분 없음|
+|로그인|검색|
+
+
 ## 1.2.7 String.valueOf()
-## 1.2.8 String.contains()
-## 1.2.9 String.startsWith()
-## 1.2.10 String.endWith()
+> 모든 데이터형을 문자로 변환
+
+- ```String.valueOf(int)``` 
+- 윈도우, 웹, 모바일에서는 문자열만 취급함
+
+-  유일한 static메소드임
+
+## 1.2.8 contains()
+> [찾기1] 문자열이 포함
+
+## 1.2.9 startsWith()
+> [찾기2] 시작 문자열
+
+## 1.2.10 endWith()
+> [찾기3] 끝 문자열
+
 ## 1.2.11 String.replace()
 
+
+
 # 1.3. StringBuffer
-> 빠른 속도로 문자열 결합시켜줌  
-## 1.3.1 StringBuffer.append()
+> 빠른 속도로 문자열 결합시켜주는 함수
+
+### 문자열 결합 방법
+1. StringBuffer : 동기화 , 안정성 높음
+```java
+StringBuffer data = new StringBuffer();
+data.append(String.valueOf((char)i));
+```
+2. StringBuilder : 비동기화, 가장 빠름
+```java
+StringBuilder data= new StringBuilder();
+data.append(String.valueOf((char)i));
+```
+3. 
+```java
+String data="";
+data+=(String.valueOf((char)i));
+```
+
+
+## 1.3.1 append()
+## 1.3.2 join()
+```java
+String[] arr= {"홍길동","고길동","둘리","심청이","박문수"};
+System.out.println(String.join("|",arr));
+
+// 출력 : 홍길동|고길동|둘리|심청이|박문수
+```
+## 1.3.3 format()
+```java
+String str=String.format("%d - %d = %d", 10,2,10-2);
+System.out.println(str);
+
+// 출력 : 10 - 2 = 8
+```
+
+
 
 # 1.4. System
 ## 1.4.1. System.println()
+> 화면 출력
 ## 1.4.2. System.exit()
+> 프로그램 종료
 ## 1.4.3. System.gc
-> "가비지컬렉션"  메모리 해제하기
+> "가비지컬렉션" 호출
+> 메모리를 회수
+## 1.4.4. System.currentTimeMillis()
+> 현재 시간 불러오기
 
 
 
 # 1.5. Math
-## 1.5.1 Math.random
-## 1.5.2 Math.ceil
-> 올림함수  페이지 나눌 때 주로 사용함
+> 수학에 관련된 함수
+
+## 1.5.1 Math.random()
+> 0.0 ~ 0.99의 수를 랜덤으로 추출
+
+## 1.5.2 Math.ceil()
+> 올림함수
+- 총 페이지 수를 구할 때 자주 사용됨
+```java
+Math.ceil(10.5); // 11
+```
+
 
 # 1.6. Wrapper
+> 기본형에 대한 클래스 
 > 모든 데이터형을 사용하기 쉽게 클래스로 변경해줌
 
-## 유형
+### 유형
 - Double => double
 - Byte => byte
 - Integer => int
 - Boolean => boolean
 
-#### 박싱과 언박싱
+- parseInt()
+- parseDouble()
+- parseBoolean()
+- parseLong()
 
-- 박싱
+### 박싱과 언박싱
+
+- 박싱 : Primitive 자료형 -> Wrapper 클래스
 ```java
 Integer i = 10;
 ```
 
-- 언박싱
+- 언박싱 : Wrapper 클래스 -> Primitive 자료형
 ```java
 Integer i = new Integer(100);
 int k=i;
 ```
+## 1.6.1 Integer()
+```int i= (int)"10"; // Error! : 문자열은 정수로 형변환 불가```
+- 계산기에서 숫자 입력 받을 때는 문자열로 받고, 계산할 때는 정수로 계산함
+
+## 1.6.2 Double()
+## 1.6.3 Boolean()
+## 1.6.4 Long()
+
+
+
 # 1.7. Thread
 ## 1.7.1 Thread.start()
 ## 1.7.2 Thread.run()
 
-# java.util
+
+
+# 2. java.util
 
 ## Scanner
 - 도스창에서만 사용
@@ -293,7 +407,7 @@ int k=i;
 - list, set, map
 ![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile8.uf.tistory.com%2Fimage%2F25068A3957A85E69226E25)
 
-# java.net
+# 3. java.net
 
 ## URL
 ## ServerSocket
@@ -302,11 +416,11 @@ int k=i;
 ## Socket
 - 클라이언트 연결할 때 쓰는 것
 
-# java.io
+# 4. java.io
 ## 입출력
 - 메모리 입출력 : output, input
 - 파일 입출력 ★
 - 네트워크 입출력
 
-# SQL
+# 5. SQL
 > 데이터베이스 연결
