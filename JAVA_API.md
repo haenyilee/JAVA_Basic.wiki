@@ -42,6 +42,7 @@ javax.swing.JFrame f= new javax.swing.JFrame();
 
 ### Object의 특징
 - 모든 데이터형 포함하는 최상위 클래스
+  - 데이터형 : 기본형 , 참조형(클래스,배열)
 
 ```java
 class A
@@ -54,8 +55,35 @@ double[] d={10.5,'A',100,10.5F};
 - 모든 클래스에 상속을 내리는 클래스
   - Object가 가지고 있는 모든 기능을 사용할 수 있음
 
-# Object의 주요 기능(메소드)
-## clone() => prototype
+### Object의 주요 기능(메소드)
+## 1.1.1 clone()
+> 복제할 때 사용
+
+- spring에서는 prototype
+https://readystory.tistory.com/122
+
+- 얕은 복사 VS 깊은 복사
+[얕은복사 vs 깊은 복사](https://m.blog.naver.com/PostView.nhn?blogId=jihoon8912&logNo=220213557201&proxyReferer=https:%2F%2Fwww.google.com%2F)
+
+- 클래스 사용법
+> 1. new : 처음부터 시작, 중간에 값이 변해도 처음값을 가져옴
+> 2. 복제 : 변경된 것부터 시작됨 , 초기값이 아닌 변경된 값을 가져옴
+> 3. 참조 : 클래스를 매개변수로 전송, 메소드를 통해서 전송할 때 자주 나옴 ... Call By reference
+
+1. 새로운 메모리 제작 : new()
+```java
+class A
+{
+  int aa=10;
+}
+
+A a = new A();
+```
+2. 기존 것을 참조
+3. 기존 것을 복제
+
+- 매개변수 : Object clone()
+
 - 복제 : 똑같은 메모리가 하나 더 생기는 것
 ```java
 class A
@@ -65,7 +93,6 @@ class A
 
 A a = new A();
 A e=c.clone(); // 다른 저장 장소 , 동일한 값을 가지게 됨
-
 ```
 
 - 참조 : 똑같은 메모리 주소를 공유하는 것, 별칭을 주는 행위라고 볼 수 있음
@@ -79,11 +106,11 @@ A a = new A();
 A b = a; // 동일한 저장 장소 , 동일한 값을 가지게 됨
 ```
 
-> (참고) 상속의 2가지 방법
-> 1. extends : 클래스로부터 상속 , 단일상속
-> 2. implements : interface로 부터 상속 , 다중상속
+- (참고) 상속의 2가지 방법
+1. extends : 클래스로부터 상속 , 단일상속
+2. implements : interface로 부터 상속 , 다중상속
 
-> **this와 super**
+- **this와 super**
 ```java
 class A
 {
@@ -101,23 +128,23 @@ class B extends A
 }
 ```
 
-> **클래스 생성 방법**
-> 1. new : 처음부터 시작, 중간에 값이 변해도 처음값을 가져옴
-> 2. 참조 : 클래스를 매개변수로 전송, 메소드를 통해서 전송할 때 자주 나옴
-> 3. 복제 : 변경된 것부터 시작됨 , 초기값이 아닌 변경된 값을 가져옴
-
-- 매개변수 : Object clone()
 
 
 
-## toString()
-> 클래스 객체를 문자열로 변환
-
-- 매개변수 : string toStirng()
 
 
-## finalize()
-> 소멸자 함수, 누적된 메모리가 해제되었는지 확인하는 기능
+## 1.1.2 toString()
+> 클래스 객체를 문자열로 변환할 때 사용
+
+- 매개변수 : ```string toStirng()```
+- ```(String) 변수타입 변수명``` 형변환과 동일 기능
+
+
+
+## 1.1.3 finalize()
+> 소멸자 함수
+> 누적된 메모리가 해제되었는지 확인하는 기능
+> 메모리 최적화 작업관련
 
 ```java
 class C
@@ -150,6 +177,29 @@ public class MainClass5 {
 
 
 # 1.2. String
+> 문자열은 주소다
+### String클래스의 특징
+- String클래스 : char[]를 조작해서 사용하기 쉽게 만들어진 클래스
+  - ```"Hello"```는 ```char[] c={'H','e','l','l','o'};```와 같다.
+
+- ```String s = "Hello";``` : s에는 메모리 주소가 저장(stack) , 메모리에는 "Hello"가 저장됨(heap)
+
+- 문자열이 같으면 같은 주소에 저장된다.
+```java
+String s1 = "Hello";
+String s2 = "Hello";
+String s3 = new String("Hello");
+
+System.out.println(s1==s2); // true. s1과 s2는 메모리 주소가 같다.(stack은 별도 , heap은 공통)
+System.out.println(s1==s3); // false. s3는 새로운 메모리 공간에 저장됨(주소가 다름)
+
+System.out.println(s1.equals(s2)); // true. 값이 같음
+System.out.println(s1.equals(s3)); // true. 값이 같음
+```
+
+- 상속되지 않으면 크기 비교 불가
+
+
 ## 1.2.1 String.trim()
 ## 1.2.2 String.substring()
 ## 1.2.3 String.length()
