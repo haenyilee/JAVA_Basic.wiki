@@ -176,6 +176,10 @@ public class MainClass5 {
 ```
 
 
+
+
+
+
 # 1.2. String
 
 ### String클래스의 특징
@@ -278,6 +282,7 @@ System.out.println(temp); // https://mp-seoul.jpg
 
 
 
+
 # 1.3. StringBuffer
 > 빠른 속도로 문자열 결합시켜주는 함수
 
@@ -317,6 +322,7 @@ System.out.println(str);
 
 
 
+
 # 1.4. System
 ## 1.4.1. System.println()
 > 화면 출력
@@ -327,6 +333,7 @@ System.out.println(str);
 > 메모리를 회수
 ## 1.4.4. System.currentTimeMillis()
 > 현재 시간 불러오기
+
 
 
 
@@ -388,27 +395,65 @@ int k=i;
 
 
 # 2. java.util
+1. 프로그램에서 자주 사용하는 클래스의 집합
+2. 반드시 import를 사용한다.
 
-## Regex
 
-## Scanner
-- 도스창에서만 사용
-- 문법 처리할 때만 사용
+# 2.1 Random()
+> 난수 , 임의의 수를 컴퓨터가 결정
 
-## Date ★
-- 시스템 시간
-## Calendar ★
-- 시스템 시간
+> 사용방법
+1. static이 아니다.```Random.nextInt()```형식으로 사용하지 않음  (static : **제어할 대상이 따로 없기 때문에** 코딩하자마자 저장 => 모두 동일하게 작동) 
+2. 인스턴스임 (저장 공간을 따로 만들어줘야함 , 각자 다르게 작동)  
+```java
+Random r = new Random();
+r.nextInt()
+```
 
-## StringToknizer
+## 2.1.1 int nextInt()
+> 범위
+0~21억 4천 사이의 난수 발생(int 범위 내)
+
+## 2.1.2 int nextInt(int n)
+> 범위
+지정된 범위의 수가 나온다.  
+(예) ```int nextInt(100)```은 ```0 ~ 99```사이의 난수 발생
+
+> 특징
+오버로딩(같은 형식, 매개변수만 다르게 사용)
+
+
+
+
+# 2.1 regex
+# 2.1 reflect
+
+
+# 2.3 StringToknizer
 - split과 유사
   - 배열을 잘라주는 것이 아님
 - 단어별로 잘라주는 기능
 
-## Collection ★
+# 2.4 Scanner
+- 도스창에서만 사용
+- 문법 처리할 때만 사용
+
+# 2.5 Date 
+- 시스템 시간
+
+# 2.6 Calendar 
+- 시스템 시간
+
+
+# 2.7 Collection
 - 배열을 대처
 - list, set, map
 ![](https://img1.daumcdn.net/thumb/R720x0.q80/?scode=mtistory2&fname=http%3A%2F%2Fcfile8.uf.tistory.com%2Fimage%2F25068A3957A85E69226E25)
+
+# 2.7 Vector
+# 2.7 Arraylist
+# 2.7 HashMap
+
 
 # 3. java.net
 
