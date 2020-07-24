@@ -423,16 +423,43 @@ r.nextInt()
 오버로딩(같은 형식, 매개변수만 다르게 사용)
 
 
+# 2.2 StringToknizer
+
+> 단어별로 잘라주는 기능
+- split과 유사
+  - 배열을 잘라주는 것이 아님
+
+
+
+
+## 2.2.1 nextToken()
+> 사용방법
+```java
+String msg="Red,Green,Blue,Black,Yellow";
+StringTokenizer st = new StringTokenizer(msg,",");
+string color1=st.nextToken();
+string color2=st.nextToken();
+string color3=st.nextToken();
+string color4=st.nextToken();
+string color5=st.nextToken();
+```
+
+## 2.2.2 hasMoreTokens()
+> 사용방법
+```java
+String msg="Red,Green,Blue,Black,Yellow";
+StringTokenizer st = new StringTokenizer(msg,","); // ","부분이 생략되어 있으면 공백(" ")을 기준으로 자름
+while(st.hasMoreTokens())
+{
+  String color = st.nextToken();
+}
+```
 
 
 # 2.1 regex
 # 2.1 reflect
 
 
-# 2.3 StringToknizer
-- split과 유사
-  - 배열을 잘라주는 것이 아님
-- 단어별로 잘라주는 기능
 
 # 2.4 Scanner
 - 도스창에서만 사용
