@@ -182,7 +182,8 @@ public class MainClass5 {
 - String클래스 : char[]를 조작해서 사용하기 쉽게 만들어진 클래스
   - ```"Hello"```는 ```char[] c={'H','e','l','l','o'};```와 같다.
 
-- ```String s = "Hello";``` : s에는 메모리 주소가 저장(stack) , 메모리에는 "Hello"가 저장됨(heap)
+- ```String s = "Hello";```
+  - s에는 메모리 주소가 저장(stack) , 메모리에는 "Hello"가 저장됨(heap)
 
 - 문자열이 같으면 같은 주소에 저장된다.
 ```java
@@ -387,6 +388,8 @@ int k=i;
 
 
 # 2. java.util
+
+## Regex
 
 ## Scanner
 - 도스창에서만 사용
