@@ -13,12 +13,38 @@
 
 # 자바 API
 ![](https://4.bp.blogspot.com/-GxunHEBiBmI/U6bst9SZh3I/AAAAAAAAAWY/LmU09gJrXu8/s1600/package+in+java.png)
+
+
+### java.lang
+- Object
+  - clone() : 복제
+  - finalize() : 소멸자
+  - toString() : 객체를 문자열로 변환
+- String (StringBuffer)
+  - substring() : 문자 추출
+  - indexOf(), lastIndexOf() : 문자 찾는 경우(MVC)
+  - trim() : 로그인처리 , 사용자 입력값
+  - equals() : 실제 저장된 문자열을 비교(로그인처리, 우편번호)
+  - length() : 문자갯수
+  - valueOf() : 모든 데이터형을 문자열로 변환(유일한 static함수)
+  - join() : 변환
+  - StringBuffer() : append() : 문자열 결합
+- Wrapper : 클래스 형변환 , 문자열을 다른 데이터형으로 변경
+  - Integer : parseInt() : 정수형 변환
+  - Double : parseDouble() : 실수형 변환
+  - Boolean : parseBoolean() : "true" => true , "false" => false
+- Math
+  - random() , ceil()
+- System
+  - gc() , exit()
+  * web에서는 자동으로 메모리 회수(톰캣)
+
 > **API 공부해야 할 것**
 1. 매개변수
 2. 결과값
 3. 메소드명
 4. 용도
-5. 오버라이딩(내 프로그램에 맞게 변형) ★
+5. 오버라이딩(내 프로그램에 맞게 변형)
 
 # import
 > import사용하는 방법
