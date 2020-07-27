@@ -716,8 +716,7 @@ clear()
 2. 반드시 예외처리 해야함 ```CheckException```
 
 
-### 
-1. 파일 읽기
+### 파일 읽기
 - FileInputStream (1byte) : 한글이 있는 경우에는 한글이 깨짐
 - FileReader (2byte) : 한글 안깨짐
 1) 파일 읽기
@@ -736,9 +735,11 @@ fis.close(); // finally => try~catch에 상관없이 수행
 2) 여러 글자 동시에 읽기
 ```int read()``` 읽은 바이트 수만큼 리턴
 
-3. 데이터를 쓰기(저장) 방법
-- FileOutputStream
-  - write() =>  한글자씩 저장
+### 파일 쓰기
+> 데이터를 쓰기(저장) 방법
+- FileOutputStream : 한글자씩 저장
+- FileWriter : 한 번에 저장
+ 
 
 # 5. SQL
 > 데이터베이스 연결
