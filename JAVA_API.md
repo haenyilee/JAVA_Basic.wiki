@@ -569,11 +569,16 @@ while(st.hasMoreTokens())
 - new 사용해서 클래스 생성하지 않음 
 - ```Calendar cal = Calendar.getInstance();```형식으로 클래스 생성
   - 싱글턴 패턴, 즉 메모리를 한 개만 생성하기 때문임
+- 값 설정 : ``` cal.set(Calendar.DATE, 1);```
+- 값 가져오기 : ```cal.get(Calendar.DATE);```
+
 
 
 # 2.5 Date 
 - 시스템 시간
-
+- 날짜, 시간 변환
+  -  ```import java.text.*;``` , ```SimpleDateFormat sdf = new SimpleDateFormat("yy-MM-dd");```
+  - 년(yyyy yy) 월(M MM) 일(dd d) 시간(h hh H(0~23)) 분(mm) 초(s)
 
 # 2.1 reflect
 
@@ -620,15 +625,20 @@ HashMap
 
 
 ## 2.7.1 ArrayList
-- 비동기화
+- 비동기화 , 맨 뒤에 붙일 땐 속도 빠름 , 중간 삽입은 번호를 새로 매겨야 해서 속도 느림
+- Vector(동기화) , LinkedList(속도 가장 빠름)와 동일
 - 인스턴스 메소드(new로 메모리 공간 생성) : ```ArrayList list = new ArrayList();```
 - 기본형이 Object이기 때문에 꼭 형변환 시켜서 값 읽어줘야 함  
 ```int a=(int)list.get(0);```, ```double d= (double) list.get(1);```
 - 데이터 형을 맞춰서 입력해줘야 편함, 데이터형이 뒤섞여있으면 for-each사용 불가
-- 특정 index위치에 데이터 삽입 가능함 ```add.list(1,"강강강")```
+- 특정 index위치에 데이터 삽입 가능함 ```list.add(1,"강강강")```
   - 원래 있던 데이터는 추가된 만큼 index번호가 뒤로 밀림
 - 리스트에 데이터 추가 : ```list.add("홍길동");```
+  - Index번호 
 - 리스트 크기 확인 : ```list.size();```
+- 리스트 수정 : ```names.set(2, "둘리");```
+- 리스트 전체 삭제 : ```names.clear();```
+
 
 
 ## 2.7.2 제너릭스 타입 
@@ -666,10 +676,69 @@ clear()
 - 클라이언트 연결할 때 쓰는 것
 
 # 4. java.io
-## 입출력
+> IO : Input(저장) , Outoput(읽기)
+
+- FileInputStream , FileReader
+- FileOutputStream , FileWriter
+- BufferReader
+- ObjectInputStream , ObjectOutputStream
+- BufferedInputStream , BufferdOutputStream
+
+- 데이터 저장하는 방법 3가지 
+1. 정형화된 데이터 : 구분O, 필요한 데이터O, 필요없는 데이터 X
+2. 반정형화 데이터 : 구분O, 필요한 데이터O, 필요없는 데이터 O
+3. 비정형화 데이터 : 구분X, 필요한 데이터O, 필요없는 데이터 O
+
+### 종류
 - 메모리 입출력 : output, input
-- 파일 입출력 ★
+- 파일 입출력
 - 네트워크 입출력
+
+### 장단점
+- 장점 : 정확한 전송이 가능함 => 스트림(데이터 통로) 이용하기 때문에 
+- 단점 : 단방향(입력과 출력이 다름)
+
+### 데이터 읽는 방식
+- 1byte (일반파일) : 바이트 스트림
+  - InputStream / OutputStream (인터페이스 : read,write)
+  - 업로드, 다운로드
+- 2byte (문자,한글) : 문자 스트림
+  - Reader / Writer (인터페이스)
+- 객체자체를 저장 : 직렬화
+  - ObjectInputStream
+  - ObjectOutputStream
+- 속도 빠르게 하는 것 : Buffer
+  - BufferInputStream
+  - BufferOutputStream
+
+- (주의점)
+1. 반드시 ```import java.io.*``` 사용해야 함
+2. 반드시 예외처리 해야함 ```CheckException```
+
+
+### 
+1. 파일 읽기
+- FileInputStream (1byte) : 한글이 있는 경우에는 한글이 깨짐
+- FileReader (2byte) : 한글 안깨짐
+1) 파일 읽기
+```java
+FileInputStream fis = new FileInputStream("절대경로명");
+while(파일끝까지)
+{
+  출력
+}
+
+fis.close(); // finally => try~catch에 상관없이 수행
+```
+2. 데이터 읽는 두 가지 방식
+1) 한글자 읽기
+```int read()``` 리턴형이 글자 번호 , A는 65로 읽어옴 , char로 형변환
+2) 여러 글자 동시에 읽기
+```int read()``` 읽은 바이트 수만큼 리턴
+
+3. 데이터를 쓰기(저장) 방법
+- FileOutputStream
+  - write() =>  한글자씩 저장
 
 # 5. SQL
 > 데이터베이스 연결
