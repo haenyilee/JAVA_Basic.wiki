@@ -711,7 +711,7 @@ clear()
   - BufferInputStream
   - BufferOutputStream
 
-- (주의점)
+(주의점)  
 1. 반드시 ```import java.io.*``` 사용해야 함
 2. 반드시 예외처리 해야함 ```CheckException```
 
@@ -719,7 +719,7 @@ clear()
 ### 파일 읽기
 - FileInputStream (1byte) : 한글이 있는 경우에는 한글이 깨짐
 - FileReader (2byte) : 한글 안깨짐
-1) 파일 읽기
+- 파일 읽기
 ```java
 FileInputStream fis = new FileInputStream("절대경로명");
 while(파일끝까지)
@@ -729,7 +729,7 @@ while(파일끝까지)
 
 fis.close(); // finally => try~catch에 상관없이 수행
 ```
-2. 데이터 읽는 두 가지 방식
+- 데이터 읽는 두 가지 방식
 1) 한글자 읽기
 ```int read()``` 리턴형이 글자 번호 , A는 65로 읽어옴 , char로 형변환
 2) 여러 글자 동시에 읽기
