@@ -727,7 +727,7 @@ fis.close(); // finally => try~catch에 상관없이 수행
 > 데이터를 쓰기(저장) 방법
 - FileOutputStream : 한글자씩 저장
 - FileWriter : 한 번에 저장
- 
+- BufferedReader , file
 
 # 5. SQL
 > 데이터베이스 연결
