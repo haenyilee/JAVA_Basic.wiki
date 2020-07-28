@@ -668,7 +668,7 @@ clear()
 
 - FileInputStream , FileReader
 - FileOutputStream , FileWriter
-- BufferReader
+- BufferReader , InputStreamReader
 - ObjectInputStream , ObjectOutputStream
 - BufferedInputStream , BufferdOutputStream
 
@@ -676,6 +676,10 @@ clear()
 1. 정형화된 데이터 : 구분O, 필요한 데이터O, 필요없는 데이터 X
 2. 반정형화 데이터 : 구분O, 필요한 데이터O, 필요없는 데이터 O
 3. 비정형화 데이터 : 구분X, 필요한 데이터O, 필요없는 데이터 O
+
+- 스트림 : 통로를 만들어줘서 한 글자씩 읽어오는 것(파일-응용프로그램)
+- 버퍼 : 중간에 메모리 임시공간을 만들어서 파일을 임시공간에 옮겨서 응용프로그램으로 읽어오는 것 (파일-임시공간-응용프로그램)
+  - inputstreamreader를 반드시 같이 써줘야 하는데, 그 이유는 1byte를 2byte로 변환시켜줘야 한글이 안깨지기 때문이다.
 
 ### 종류
 - 메모리 입출력 : output, input
@@ -728,6 +732,18 @@ fis.close(); // finally => try~catch에 상관없이 수행
 - FileOutputStream : 한글자씩 저장
 - FileWriter : 한 번에 저장
 - BufferedReader , file
+
+
+### 프로그램 작성(파일)
+1. 전체 파일을 읽어서 분리 => 메모리에 저장
+FileReader
+StringTokenizer, split
+2. 메모리에서 제어
+(참고)
+- 파일 : 분리할 수 없음 (전체를 통으로 저장하기 때문에) 
+- 오라클 : 분리되어 있는 상태  
+  - 필요시마다 오라클에 연결 => 메소드안에서 처리함
+
 
 # 5. SQL
 > 데이터베이스 연결
