@@ -677,6 +677,7 @@ clear()
 2. 반정형화 데이터 : 구분O, 필요한 데이터O, 필요없는 데이터 O
 3. 비정형화 데이터 : 구분X, 필요한 데이터O, 필요없는 데이터 O
 
+[스트림보다 버퍼의 속도가 더 빠른 이유](https://jhnyang.tistory.com/92)
 - 스트림 : 통로를 만들어줘서 한 글자씩 읽어오는 것(파일-응용프로그램)
 - 버퍼 : 중간에 메모리 임시공간을 만들어서 파일을 임시공간에 옮겨서 응용프로그램으로 읽어오는 것 (파일-임시공간-응용프로그램)
   - inputstreamreader를 반드시 같이 써줘야 하는데, 그 이유는 1byte를 2byte로 변환시켜줘야 한글이 안깨지기 때문이다.
@@ -711,21 +712,22 @@ clear()
 ### 파일 읽기
 - FileInputStream (1byte) : 한글이 있는 경우에는 한글이 깨짐
 - FileReader (2byte) : 한글 안깨짐
-- 파일 읽기
+- 형식
 ```java
 FileInputStream fis = new FileInputStream("절대경로명");
 while(파일끝까지)
 {
   출력
 }
-
 fis.close(); // finally => try~catch에 상관없이 수행
 ```
 - 데이터 읽는 두 가지 방식
-1) 한글자 읽기
-```int read()``` 리턴형이 글자 번호 , A는 65로 읽어옴 , char로 형변환
-2) 여러 글자 동시에 읽기
-```int read()``` 읽은 바이트 수만큼 리턴
+1) 한글자씩 읽기: FileInputStream, FileReader  
+```int read()``` * 리턴형이 글자 번호 , A는 65로 읽어옴 , char로 형변환해야함
+
+2) 한줄씩 읽기 : BuffedReader  
+```readLine()```
+
 
 ### 파일 쓰기
 > 데이터를 쓰기(저장) 방법
