@@ -22,17 +22,17 @@
 
 
 ## 서버에서 하는 역할
-**1. 사용자 요청받기**
+1. 사용자 요청받기
 2. 요청 처리하기
 3. 결과값을 사용자에게 전송
 
 ## 서버 종류
 1. 서버와 클라이언트가 1:1(Peer to Peer)통신
 2. 서버 하나에 여러 클라이언트가 들어가는 1:다 통신
-  - 데이터가 동일해야함
-  - 사용자에 따라 요청을 할 수 있게 만든다.
-  - 사용자의 요청을 받아서 처리하는 프로그램이 여러개가 존재해야함
-  - 통신하는 프로그램이 별도로 수행하게 만들어야함(쓰레드)  
+    - 데이터가 동일해야함
+    - 사용자에 따라 요청을 할 수 있게 만든다.
+    - 사용자의 요청을 받아서 처리하는 프로그램이 여러개가 존재해야함
+    - 통신하는 프로그램이 별도로 수행하게 만들어야함(쓰레드)  
 
 ## 서버와 클라이언트
 ![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F264A4E4355E43D6020)
@@ -77,7 +77,7 @@
 
 ## 쓰레드 구현 방법
 1. 인터페이스
-  - Runnable
+    - Runnable
 ```java
 class A implements Runnable // 윈도우
 ```
@@ -92,18 +92,19 @@ class A extends Thread // 일반쓰레드
 1. 생성 : ```new Thread()```
 2. 대기 : ```start()``` 쓰레드에서 사용하는 데이터 수집단계
 3. 동작 : ```run()```
-4.(1) 종료 : ```interrupt()```
-4.(2) 일시정지 : ```sleep()``` , ```wait()``` , ```join()```
+4.  
+(1) 종료 : ```interrupt()```  
+(2) 일시정지 : ```sleep()``` , ```wait()``` , ```join()```
 
 ## 쓰레드 생성과 가상머신
 > 쓰레드가 생성되면 가상머신이 자동으로 결정해주는 요소가 있음  
 > ```.setName("")```과 ```.setPriority()```를 통해 직접 설정해줄수도 있음
 1. 가상머신(JVM)이 각 쓰레드마다 이름을 부여해줌
-  - 자바프로그램은 MAX_PRIORITY(main)과 MIN_PRIORITY(gc)를 가지고 있기 때문에 멀티 쓰레드를 지원함
-  - getName(), setName()
+    - 자바프로그램은 MAX_PRIORITY(main)과 MIN_PRIORITY(gc)를 가지고 있기 때문에 멀티 쓰레드를 지원함
+    - getName(), setName()
 
 2. 가상머신(JVM)이 순위를 결정해줌
-  - getPriority(),setPriority()
+    - getPriority(),setPriority()
   ``` 
   사용자 정의 쓰레드 (5)
   1: MIN_PRIORITY , 10 : MAX_PRIORITY , 5 : NORM_PRIORITY
@@ -113,7 +114,7 @@ class A extends Thread // 일반쓰레드
 - ```start()```를 시행하면 자동으로 ```run()```이 호출됨
 - 실행할때마다 속도가 달라짐
 - 각 쓰레드마다 한 번씩 시행됨
-  - 시분할 : 한번씩 번갈아서 수행됨
+    - 시분할 : 한번씩 번갈아서 수행됨
 
 ## 멀티쓰레드
 - 클라이언트 요청이 들어올때마다 각자 1개의 쓰레드를 배정시켜줘서 동시에 다른 역할 수행 가능
