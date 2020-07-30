@@ -37,8 +37,11 @@
 ## 서버와 클라이언트
 ![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F264A4E4355E43D6020)
 1. 서버 가동 : 
-```socket()``` (Socket=전화기)
-
+```socket()```  
+```ServerSocket ss = null;```(Socket=발신자정보, IP와 PORT정보 저장되어 있음)  
+```ss= new ServerSocket(번호);```실행하면 bind(ip,port) + listen() 도 실행됨
+ 
+  
 2. IP+PORT의 결합(개통) :
 ```bind()```
 
@@ -50,12 +53,10 @@
 5. 저장 : 동기화프로그램
   - Arraylist : 들어오는대로 저장, 비동기화
   - Vector : 동기화
-6. 통신 : 
-데이터 전송 : write()메소드 활용
-데이터 수신 : readLine()으로 사용자 요청값을 읽기
+6. 통신 : ```write()```, ```read()``` 서버와 클라이언트는 교차로 번갈아서 수행됨
+- 데이터 전송 : write()메소드 활용
+- 데이터 수신 : readLine()으로 사용자 요청값을 읽기
 
-3. 
-```write()```, ```read()``` 서버와 클라이언트는 교차로 번갈아서 수행됨
 
 ## 서버와 쓰레드
 ![](https://t1.daumcdn.net/cfile/tistory/257CA1385802306220)
