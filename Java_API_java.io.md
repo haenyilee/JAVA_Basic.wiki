@@ -2,25 +2,26 @@
 # 4. java.io
 > IO : Input(저장) , Outoput(읽기)
 
-Stream으로 끝나는 클래스
-- 바이트 단위로 입출력을 수행하는 클래스
--  FileInputStream, FileOutputStream, ObjectInputStream, ObjectOutputStream, BufferedInputStream , BufferdOutputStream
+### I/O 클래스의 이름과 의미
+- Stream으로 끝나는 클래스 : 바이트 단위로 입출력을 수행하는 클래스
+|InputStream|:-----1차-----:|:---------2차---------:|
+|-----------|FileInputStream|StringBufferInputStream|
+|-----------|---------------||
+|-----------|---------------||
+|-----------|---------------||
+|-----------|---------------||
+|-----------|---------------||
+|-----------|---------------||
 
-Reader / Writer로 끝나는 클래스
-- 캐릭터 단위로 입출력을 수행하는 클래스
-- FileReader, FileWriter
-- BufferReader , InputStreamReader
+OutputStream
 
-File로 시작하는 클래스
-- 하드디스크의 파일을 사용하는 클래스
-- FileInputStream, FileReader
-- FileOutputStream , FileWriter
 
-Data로 시작하는 클래스
-- 자바의 원시 자료형을 출력하기 위한 클래스
+- Reader / Writer로 끝나는 클래스 : 캐릭터 단위로 입출력을 수행하는 클래스
+- File로 시작하는 클래스 : 하드디스크의 파일을 사용하는 클래스
 
-Buffered로 시작하는 클래스
-- 시스템의 버퍼를 사용하는 클래스
+Data로 시작하는 클래스 : 자바의 원시 자료형을 출력하기 위한 클래스
+
+Buffered로 시작하는 클래스 : 시스템의 버퍼를 사용하는 클래스
 - BufferedInputStream , BufferdOutputStream
 
 
