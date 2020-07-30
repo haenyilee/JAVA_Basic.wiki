@@ -19,15 +19,7 @@
 |음성|20000|
 |화상|30000|
 
-## 서버제작 순서
-1. bind : IP+PORT의 결합(개통)
-2. 대기상태 : listen
-3. 접속대기 : 접속되면 accept()호출 (발신자 IP 생성됨)
-4. 저장 : 동기화프로그램
-  - Arraylist : 들어오는대로 저장, 비동기화
-  - Vector : 동기화
-5. 데이터 전송 : write()메소드 활용
-6. 사용자 요청 : readLine()으로 값을 읽기
+
 
 ## 서버에서 하는 역할
 1. 사용자 요청받기
@@ -45,10 +37,24 @@
 ## 서버와 클라이언트
 ![](https://img1.daumcdn.net/thumb/R800x0/?scode=mtistory2&fname=https%3A%2F%2Ft1.daumcdn.net%2Fcfile%2Ftistory%2F264A4E4355E43D6020)
 1. 서버 가동 : 
-```ServerSocket``` (Socket=전화기)
-2. 접속시에 처리 : 
+```socket()``` (Socket=전화기)
+
+2. IP+PORT의 결합(개통) :
+```bind()```
+
+3. 대기상태 : ```listen()```
+
+4. 접속대기 : 접속되면 accept()호출 (발신자 IP 생성됨)
 ```accept()```
-3. 통신 : 
+
+5. 저장 : 동기화프로그램
+  - Arraylist : 들어오는대로 저장, 비동기화
+  - Vector : 동기화
+6. 통신 : 
+데이터 전송 : write()메소드 활용
+데이터 수신 : readLine()으로 사용자 요청값을 읽기
+
+3. 
 ```write()```, ```read()``` 서버와 클라이언트는 교차로 번갈아서 수행됨
 
 ## 서버와 쓰레드
