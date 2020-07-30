@@ -4,14 +4,22 @@
 
 ### I/O 클래스의 이름과 의미
 - Stream으로 끝나는 클래스 : 바이트 단위로 입출력을 수행하는 클래스
-|InputStream|:-----1차-----:|:---------2차---------:|
-|-----------|FileInputStream|StringBufferInputStream|
-|-----------|---------------||
-|-----------|---------------||
-|-----------|---------------||
-|-----------|---------------||
-|-----------|---------------||
-|-----------|---------------||
+
+
+|InputStream|1차|2차|
+|-----------|------------|--------------------|
+||FileInputStream|ObjectInputStream|
+||StringBufferInputStream|InputStream|
+|||DataInputStream|
+|||BufferedInputStream|
+
+
+|OutputStream|1차|2차|
+|-----------|------------|--------------------|
+||FileOutputStream|OutputStream|
+|||DataOutputStream|
+|||BufferedOutputStream|
+
 
 OutputStream
 
