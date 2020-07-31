@@ -27,7 +27,7 @@ double[] d={10.5,'A',100,10.5F};
 - spring에서는 prototype
 https://readystory.tistory.com/122
 
-- 얕은 복사 VS 깊은 복사
+
 [얕은복사 vs 깊은 복사](https://m.blog.naver.com/PostView.nhn?blogId=jihoon8912&logNo=220213557201&proxyReferer=https:%2F%2Fwww.google.com%2F)
 
 
@@ -45,7 +45,10 @@ A a = new A();
 
 2. 기존 것을 참조
 - 똑같은 메모리 주소를 공유하는 것(별칭을 주는 행위라고 볼 수 있음)
-- 클래스를 매개변수로 전송, 메소드를 통해서 전송할 때 자주 나옴 ... Call By reference
+- 클래스를 매개변수로 전송, 메소드를 통해서 전송할 때 자주 나옴 
+- Call By reference
+- 얕은 복사
+
 ```java
 class A
 {
@@ -60,6 +63,8 @@ A b = a; // 동일한 저장 장소 , 동일한 값을 가지게 됨
 - 똑같은 메모리가 하나 더 생기는 것
 - 변경된 것부터 시작됨 , 초기값이 아닌 변경된 값을 가져옴
 - 매개변수 : Object clone()
+- Call by value
+- 깊은 복사
 
 ```java
 class A
