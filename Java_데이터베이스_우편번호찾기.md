@@ -11,19 +11,28 @@ public class ZipcodeVO {
 }
 ```
 
-- 주소를 묶어서 출력해주는 변수 만들기
-```java
-private String address;
-	
-public String getAddress() {
-	return sido+" "+gugun+" "+dong+" "+bunji;
+- 주소를 묶어서 출력해주는 변수 address만들기
+```JAVA
+public class ZipcodeVO {
+	private String zipcode;
+	private String sido;
+	private String gugun;
+	private String dong;
+	private String bunji;
+	private String address;
+
+	public String getAddress() {
+		return sido+" "+gugun+" "+dong+" "+bunji;
+	}
+	/* 세터는 필요없음 : 값 넣어줄일 없다는 뜻
+	public void setAddress(String address) {
+		this.address = address;
+	}
+	*/
+
 }
-/* 세터는 필요없음 : 값 넣어줄일 없다는 뜻
-public void setAddress(String address) {
-	this.address = address;
-}
-*/
 ```
+
 
 
 # DAO(Data Access Object)
@@ -78,28 +87,79 @@ public class ZipcodeDAO {
 // 우편번호 찾기
 	public ArrayList<ZipcodeVO> postfind(String dong) 
         // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
+
 	{
 		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
 		
 		try {
 			// 연결
 			getConnection();
-			
+
+			// SQL문장 전송
+			// SQL문장 실행
+
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
 		finally {
+			// 닫기
 			disConnection();
 		}
 		return list;
 	}
 ```
 
-- next()
-  - 오라클은 한줄 다 찾으면 그 row끝부분에 커서가 위치하게됨
-  - 다음 row를 찾기 위해서는 커서가 그 다음줄 맨앞으로 옮겨져야함
-  - next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 움직여주는 역할을 함
-  - 마지막 줄에서는 다음줄이 없어서 next()함수의 값이 false가 되므로 while문을 빠져나가 종료하게 됨
+- SQL문장 전송 및 실행
+  - SQL문장 작성 시 띄어쓰기에 주의해야함
+    - 대문자 나오면 띄어쓰기
+    - ```String sql = "SELECT * FROM zipcode WHERE dong LIKE '%'||?||'%'";```
+    - [LIKE뒷부분이 이해안가면?](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL%EC%96%B8%EC%96%B4_DML_SELECT#where_%EC%97%B0%EC%82%B0%EC%9E%90--like--%EC%9C%A0%EC%82%AC%EB%AC%B8%EC%9E%90%EC%97%B4-%EC%B0%BE%EA%B8%B0)
+
+  - ```ps=conn.prepareStatement(sql);```
+  - ```ps.setString(1, dong);```
+    - 1은 ```LIKE '%'||?||'%'```에서 첫번째 물음표를 의미함
+    - ```?```자리에 ```private String dong;```을 넣어준다는 의미임
+
+```java
+// 우편번호 찾기
+	public ArrayList<ZipcodeVO> postfind(String dong) 
+        // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
+
+	{
+		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
+		
+		try {
+			// 연결
+			getConnection();
+
+			// SQL문장 전송
+			String sql = "SELECT * FROM zipcode "
+					+"WHERE dong LIKE '%'||?||'%'"; // preparedStatement : ?
+			ps=conn.prepareStatement(sql);
+			ps.setString(1, dong);
+
+			// SQL문장 실행
+			ResultSet rs= ps.executeQuery();
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		finally {
+			// 닫기
+			disConnection();
+		}
+		return list;
+	}
+```
+[SQL의 수행메소드 : executeQuery](https://codedragon.tistory.com/5961)
+
+- 데이터 한줄씩 읽기
+  - next()
+    - 오라클은 한줄 다 찾으면 그 row끝부분에 커서가 위치하게됨
+    - 다음 row를 찾기 위해서는 커서가 그 다음줄 맨앞으로 옮겨져야함
+    - next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 움직여주는 역할을 함
+    - 마지막 줄에서는 다음줄이 없어서 next()함수의 값이 false가 되므로 while문을 빠져나가 종료하게 됨
+
 ```java
 while(rs.next())
 {
@@ -196,6 +256,10 @@ while(rs.next())
   - tablemodel에 배열값을 add해줄때
     - ```,```로 연결된 값들은 각각 다른 컬럼에 추가됨
     - ```+```로 연결된 값들은 내용이 붙어서 같은 칸에 추가됨
+  - vo.getAddress()는 주소를 묶어서 출력해주는 변수임
+    - 원래는 ```String[] data = {vo.getZipcode(), vo.Sido+" "+vo.Gugun+" "+vo.Dong+" "+vo.Bunji);```
+    - 간편하게 만들어주기 위해서 ```String[] data = {vo.getZipcode(), vo.getAddress());```로 변환
+    - address는 
 
 ```java
 			// 출력
@@ -209,17 +273,3 @@ while(rs.next())
 			}
 ```
 
-
-- 주소를 묶어서 출력해주는 변수 만들기
-```java
-private String address;
-	
-public String getAddress() {
-	return sido+" "+gugun+" "+dong+" "+bunji;
-}
-/* 세터는 필요없음 : 값 넣어줄일 없다는 뜻
-public void setAddress(String address) {
-	this.address = address;
-}
-*/
-```
