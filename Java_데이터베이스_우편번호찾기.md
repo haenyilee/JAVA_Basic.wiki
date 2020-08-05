@@ -132,6 +132,11 @@ public class ZipcodeDAO {
     - 1은 ```LIKE '%'||?||'%'```에서 첫번째 물음표를 의미함
     - ```?```자리에 ```private String dong;```을 넣어준다는 의미임
 
+  - ```ResultSet rs= ps.executeQuery();```
+    - [SQL의 수행메소드 : executeQuery](https://codedragon.tistory.com/5961)
+    - rs : ResultSet은 각 줄을 컬럼마다 한칸씩 저장해두는 클래스임(데이터형으로 이해하면됨)
+    - 그래서 rs는 오라클 데이터가 담겨있는 메모리라고 볼 수 있음
+
 ```java
 // 우편번호 찾기
 	public ArrayList<ZipcodeVO> postfind(String dong) 
@@ -163,7 +168,7 @@ public class ZipcodeDAO {
 		return list;
 	}
 ```
-[SQL의 수행메소드 : executeQuery](https://codedragon.tistory.com/5961)
+
 
 - 데이터 한줄씩 읽기
   - next()
@@ -171,7 +176,31 @@ public class ZipcodeDAO {
     - 다음 row를 찾기 위해서는 커서가 그 다음줄 맨앞으로 옮겨져야함
     - next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 움직여주는 역할을 함
     - 마지막 줄에서는 다음줄이 없어서 next()함수의 값이 false가 되므로 while문을 빠져나가 종료하게 됨
+```java
+// 우편번호 찾기
+	public ArrayList<ZipcodeVO> postfind(String dong) 
+        // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
 
+	{
+		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
+		
+		try {
+			// 연결
+			getConnection();
+
+			// SQL문장 전송
+			// SQL문장 실행
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		finally {
+			// 닫기
+			disConnection();
+		}
+		return list;
+	}
+```
 ```java
 while(rs.next())
 {
