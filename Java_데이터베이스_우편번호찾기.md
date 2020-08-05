@@ -134,7 +134,7 @@ public class ZipcodeDAO {
 
   - ```ResultSet rs= ps.executeQuery();```
     - [SQL의 수행메소드 : executeQuery](https://codedragon.tistory.com/5961)
-    - rs : ResultSet은 각 줄을 컬럼마다 한칸씩 저장해두는 클래스임(데이터형으로 이해하면됨)
+    - rs : ResultSet은 각 줄을 컬럼마다 한칸씩 저장해두는 클래스임(참조변수(데이터형)로 이해하면됨)
     - 그래서 rs는 오라클 데이터가 담겨있는 메모리라고 볼 수 있음
 
 ```java
