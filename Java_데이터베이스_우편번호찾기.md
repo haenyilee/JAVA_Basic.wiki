@@ -1,6 +1,9 @@
-# VO(Value Object)
+# ZipcodeVO
+- VO : Value Object
 - 데이터를 한번에 모아서 관리하기 위한 사용자 정의 데이터형(클래스가 아니라...)
 - 데이터 컬럼명, 데이터형을 확인해서 만들면됨
+  - ```SQL>DESC zipcode;```명령어 통해서 확인 
+
 ```JAVA
 public class ZipcodeVO {
 	private String zipcode;
@@ -35,9 +38,18 @@ public class ZipcodeVO {
 
 
 
-# DAO(Data Access Object)
+# ZipcodeDAO
+- DAO : Data Access Object
 - 오라클 연결을 위해 매번 시행해줘야하는 코드
   - 닫기를 안하면 오라클 부하 심해짐
+  - 드라이버 등록과정
+    - ```Class.forName()```은 어떤 기능일까? 
+      - JDBC 드라이버와 같이 인스턴스를 별도로 관리하지 않는 대부분의 클래스의 경우 정적 블록을 통해 생성하고 관리합니다. 따라서 Class.forName() 메소드를 호출하면 인스턴스 생성과 초기화가 이루어 지는 겁니다. (추가) Class.forName()은 JDBC 4.0 이후로는 메소드를 호출하지 않아도 자동으로 드라이버를 초기화한다고 하네요. [[참고]](https://kyun2.tistory.com/23)
+
+
+
+
+
 ```java
 public class ZipcodeDAO {
 	
