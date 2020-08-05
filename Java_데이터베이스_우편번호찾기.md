@@ -1,0 +1,225 @@
+# VO(Value Object)
+- 데이터를 한번에 모아서 관리하기 위한 사용자 정의 데이터형(클래스가 아니라...)
+- 데이터 컬럼명, 데이터형을 확인해서 만들면됨
+```JAVA
+public class ZipcodeVO {
+	private String zipcode;
+	private String sido;
+	private String gugun;
+	private String dong;
+	private String bunji;
+}
+```
+
+- 주소를 묶어서 출력해주는 변수 만들기
+```java
+private String address;
+	
+public String getAddress() {
+	return sido+" "+gugun+" "+dong+" "+bunji;
+}
+/* 세터는 필요없음 : 값 넣어줄일 없다는 뜻
+public void setAddress(String address) {
+	this.address = address;
+}
+*/
+```
+
+
+# DAO(Data Access Object)
+- 오라클 연결을 위해 매번 시행해줘야하는 코드
+  - 닫기를 안하면 오라클 부하 심해짐
+```java
+public class ZipcodeDAO {
+	
+	// 연결
+	private Connection conn;
+	
+	// 문장전송 -> SQL
+	private PreparedStatement ps;
+	
+	// 연결 : 오라클 주소
+	private final String URL="jdbc:oracle:thin:@localhost:1521:XE";
+	
+	// 드라이버 등록
+	public ZipcodeDAO()
+	{
+		try {
+			Class.forName("oracle:jdbc:driver:OracleDriver");
+		} catch (Exception e) {
+			e.getMessage();
+		}
+	}
+	
+	// 연결메서드
+	public void getConnection()
+	{
+		try {
+			conn = DriverManager.getConnection(URL,"hr","happy");
+			
+		} catch (Exception e) {}
+	}
+	
+	// 닫기메서드
+	public void disConnection()
+	{
+		try {
+			if(ps!=null) ps.close();
+			if(conn!=null) conn.close();
+			// exit
+			
+		} catch (Exception e) {}
+	}
+}
+```
+
+- 열고 닫기 기능 첨부한 postfind(String dong)메서드 생성
+```java
+// 우편번호 찾기
+	public ArrayList<ZipcodeVO> postfind(String dong) 
+        // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
+	{
+		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
+		
+		try {
+			// 연결
+			getConnection();
+			
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		finally {
+			disConnection();
+		}
+		return list;
+	}
+```
+
+- next()
+  - 오라클은 한줄 다 찾으면 그 row끝부분에 커서가 위치하게됨
+  - 다음 row를 찾기 위해서는 커서가 그 다음줄 맨앞으로 옮겨져야함
+  - next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 움직여주는 역할을 함
+  - 마지막 줄에서는 다음줄이 없어서 next()함수의 값이 false가 되므로 while문을 빠져나가 종료하게 됨
+```java
+while(rs.next())
+{
+}
+```
+
+- new생성자를 사용한 이유
+  - 검색 결과 갯수만큼 메모리 주소를 지정해줘야 하니까 new를 통해 메모리 주소 생성
+  - 검색한 결과가 3개라면, 3개의 값을 저장해야 하니까 new 3번 시행해야함
+```java
+while(rs.next())
+{
+    ZipcodeVO vo = new ZipcodeVO();
+}
+```
+
+- 배열에 값 넣어주기
+```java
+while(rs.next())
+{
+    // 검색 결과 갯수만큼 메모리 주소를 지정해줘야 하니까 new를 통해 메모리 주소 생성
+    ZipcodeVO vo = new ZipcodeVO();
+				
+    // 배열에 값 넣어주기
+    vo.setZipcode(rs.getString(1));
+    vo.setSido(rs.getString(2));
+    vo.setGugun(rs.getString(3));
+    vo.setDong(rs.getString(4));
+    vo.setBunji(rs.getString(5));
+				
+    list.add(vo);
+}
+```
+
+
+# PostMain
+
+- tf를 누르면 동작하는 기능을 구현
+```java
+	@Override
+	public void actionPerformed(ActionEvent e) {
+		// tf를 누르면 동작하는 기능을 구현
+		if(e.getSource()==tf)
+		{
+			// 입력이 안되었을때 처리
+			
+			// 입력이 되었을 때 처리
+			
+			// 얘만이 오라클 연결하는 애라서 얘를 통해서 입력값 받아와야함
+			
+			// 출력
+		}
+		
+	}
+```
+
+- 입력이 안되었을 때 처리
+```java
+
+			// 입력이 안되었을때
+			if(dong.length()<1)
+			{
+				JOptionPane.showMessageDialog(this,"동/읍/면을 입력하세요");
+				return;
+			}
+```
+
+
+- 입력이 되었을 때 처리
+  - 테이블 지워주는 이유
+    - 안지워주면 검색한 값이 맨 첨 목록 맨 밑에 추가되기 때문에
+
+  - 오라클 데이터베이스 값 받아오기
+    - ZipcodeDAO()만이 오라클 연결하는 애라서 얘를 통해서 입력값 받아와야함
+    - 생성자 활용 : ```ZipcodeDAO dao = new ZipcodeDAO();```
+
+```java
+			// 입력이 되었을 때 처리
+		
+			for(int i=model.getRowCount()-1;i>=0;i--)
+			{
+				// 테이블 지우기 : 안지워주면 검색한 값이 맨 첨 목록 맨 밑에 추가됨
+				model.removeRow(i);
+			}
+			
+			// 얘만이 오라클 연결하는 애라서 얘를 통해서 입력값 받아와야함
+			ZipcodeDAO dao = new ZipcodeDAO();
+			ArrayList<ZipcodeVO> list = dao.postfind(dong);
+
+```
+
+
+- 검색된 내용과 일치하는 값 표에 출력해주기
+  - tablemodel에 배열값을 add해줄때
+    - ```,```로 연결된 값들은 각각 다른 컬럼에 추가됨
+    - ```+```로 연결된 값들은 내용이 붙어서 같은 칸에 추가됨
+
+```java
+			// 출력
+			for(ZipcodeVO vo : list)
+			{
+				String[] data = {
+						vo.getZipcode(),
+						vo.getAddress() // 주소를 묶어서 출력해주는 변수(vo에서 만들었음)
+				};
+				model.addRow(data);
+			}
+```
+
+
+- 주소를 묶어서 출력해주는 변수 만들기
+```java
+private String address;
+	
+public String getAddress() {
+	return sido+" "+gugun+" "+dong+" "+bunji;
+}
+/* 세터는 필요없음 : 값 넣어줄일 없다는 뜻
+public void setAddress(String address) {
+	this.address = address;
+}
+*/
+```
