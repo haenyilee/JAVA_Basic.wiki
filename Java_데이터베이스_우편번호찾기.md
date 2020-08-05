@@ -23,7 +23,8 @@ public class ZipcodeVO {
 	private String dong;
 	private String bunji;
 	private String address;
-
+    
+        // 리턴 뒷부분을 바꿔서 반환값을 변경해줄 수 있음
 	public String getAddress() {
 		return sido+" "+gugun+" "+dong+" "+bunji;
 	}
