@@ -259,7 +259,7 @@ while(rs.next())
   - vo.getAddress()는 주소를 묶어서 출력해주는 변수임
     - 원래는 ```String[] data = {vo.getZipcode(), vo.Sido+" "+vo.Gugun+" "+vo.Dong+" "+vo.Bunji);```
     - 간편하게 만들어주기 위해서 ```String[] data = {vo.getZipcode(), vo.getAddress());```로 변환
-    - address는 
+    - address는 [ZipcodeVO](https://github.com/haenyilee/JAVA_Basic/wiki/Java_%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4_%EC%9A%B0%ED%8E%B8%EB%B2%88%ED%98%B8%EC%B0%BE%EA%B8%B0#vovalue-object) 에서 생성함
 
 ```java
 			// 출력
