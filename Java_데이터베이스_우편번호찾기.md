@@ -42,6 +42,7 @@ public class ZipcodeVO {
 # ZipcodeDAO
 - DAO : Data Access Object
 - 오라클 연결을 위해 매번 시행해줘야하는 코드
+- [비슷한 예시](https://dydwo15.tistory.com/entry/27-ArrayList-%ED%81%B4%EB%9E%98%EC%8A%A4?category=563410)
   
 ```java
 public class ZipcodeDAO {
