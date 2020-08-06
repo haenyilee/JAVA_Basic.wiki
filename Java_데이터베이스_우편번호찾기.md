@@ -42,15 +42,7 @@ public class ZipcodeVO {
 # ZipcodeDAO
 - DAO : Data Access Object
 - 오라클 연결을 위해 매번 시행해줘야하는 코드
-  - 닫기를 안하면 오라클 부하 심해짐
-  - 드라이버 등록과정
-    - ```Class.forName()```은 어떤 기능일까? 
-      - JDBC 드라이버와 같이 인스턴스를 별도로 관리하지 않는 대부분의 클래스의 경우 정적 블록을 통해 생성하고 관리합니다. 따라서 Class.forName() 메소드를 호출하면 인스턴스 생성과 초기화가 이루어 지는 겁니다. (추가) Class.forName()은 JDBC 4.0 이후로는 메소드를 호출하지 않아도 자동으로 드라이버를 초기화한다고 하네요. [[참고]](https://kyun2.tistory.com/23)
-
-
-
-
-
+  
 ```java
 public class ZipcodeDAO {
 	
@@ -93,53 +85,105 @@ public class ZipcodeDAO {
 		} catch (Exception e) {}
 	}
 
-        // 우편번호 데이터값 집어넣기
-}
-```
-
-- 열고 닫기 기능 첨부한 postfind(String dong)메서드 생성
-```java
-// 우편번호 찾기
-	public ArrayList<ZipcodeVO> postfind(String dong) 
-        // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
-
+        // 우편번호 찾기 메서드 : 검색한 데이터값 집어넣기
+	public ArrayList<ZipcodeVO> postfind(String dong)
 	{
-		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
+		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>();
 		
 		try {
 			// 연결
 			getConnection();
-
 			// SQL문장 전송
-			// SQL문장 실행
-
+			String sql = "SELECT * FROM zipcode "
+					+"WHERE dong LIKE '%'||?||'%'"; // preparedStatement : ?
+			ps=conn.prepareStatement(sql);
+			ps.setString(1, dong);
+			ResultSet rs= ps.executeQuery(); // 실행
+			while(rs.next()) // next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 옮겨줌
+			{
+				// 검색 결과 갯수만큼 메모리 할당해줘야 하니까 new를 통해 메모리 주소 생성
+				ZipcodeVO vo = new ZipcodeVO();
+				
+				// 배열에 값 넣어주기
+				vo.setZipcode(rs.getString(1));
+				vo.setSido(rs.getString(2));
+				vo.setGugun(rs.getString(3));
+				vo.setDong(rs.getString(4));
+				vo.setBunji(rs.getString(5));
+				
+				list.add(vo);
+			}
+			
 		} catch (Exception e) {
 			System.out.println(e.getMessage());
 		}
 		finally {
-			// 닫기
 			disConnection();
 		}
 		return list;
 	}
+}
 ```
 
-- SQL문장 전송 및 실행
-  - SQL문장 작성 시 띄어쓰기에 주의해야함
-    - 대문자 나오면 띄어쓰기
-    - ```String sql = "SELECT * FROM zipcode WHERE dong LIKE '%'||?||'%'";```
-    - [LIKE뒷부분이 이해안가면?](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL%EC%96%B8%EC%96%B4_DML_SELECT#where_%EC%97%B0%EC%82%B0%EC%9E%90--like--%EC%9C%A0%EC%82%AC%EB%AC%B8%EC%9E%90%EC%97%B4-%EC%B0%BE%EA%B8%B0)
+- 드라이버 등록
+```java
+	// 연결
+	private Connection conn;
+	
+	// 쿼리문장
+	private PreparedStatement ps;
+	
+	// 오라클 주소에 연결
+	private final String URL="jdbc:oracle:thin:@localhost:1521:XE";
+	
+	// 드라이버 등록
+	public ZipcodeDAO()
+	{
+		try {
+			Class.forName("oracle:jdbc:driver:OracleDriver");
+		} catch (Exception e) {
+			e.getMessage();
+		}
+	}
+```
 
-  - ```ps=conn.prepareStatement(sql);```
-  - ```ps.setString(1, dong);```
-    - 1은 ```LIKE '%'||?||'%'```에서 첫번째 물음표를 의미함
-    - ```?```자리에 ```private String dong;```을 넣어준다는 의미임
+  - ```Class.forName()```은 어떤 기능일까? 
+    - JDBC 드라이버와 같이 인스턴스를 별도로 관리하지 않는 대부분의 클래스의 경우 정적 블록을 통해 생성하고 관리함
+    - 따라서 Class.forName() 메소드를 호출하면 인스턴스 생성과 초기화가 이루어 짐 
+    - (추가) Class.forName()은 JDBC 4.0 이후로는 메소드를 호출하지 않아도 자동으로 드라이버를 초기화함 [[참고]](https://kyun2.tistory.com/23)
 
-  - ```ResultSet rs= ps.executeQuery();```
-    - [SQL의 수행메소드 : executeQuery](https://codedragon.tistory.com/5961)
-    - rs : ResultSet은 각 줄을 컬럼마다 한칸씩 저장해두는 클래스임(참조변수(데이터형)로 이해하면됨)
-    - 그래서 rs는 오라클 데이터가 담겨있는 메모리라고 볼 수 있음
 
+- 오라클 계정연결
+```java
+	// 연결메서드
+	public void getConnection()
+	{
+		try {
+			conn = DriverManager.getConnection(URL,"hr","happy");
+			
+		} catch (Exception e) {}
+	}
+```
+
+- 오라클 계정연결 닫기
+  - 닫기를 안하면 오라클 부하 심해짐
+
+```java
+	// 닫기메서드
+	public void disConnection()
+	{
+		try {
+			if(ps!=null) ps.close();
+			if(conn!=null) conn.close();
+			// exit
+			
+		} catch (Exception e) {}
+	}
+```
+
+
+
+- 열고 닫기 기능 첨부한 postfind(String dong)메서드 생성
 ```java
 // 우편번호 찾기
 	public ArrayList<ZipcodeVO> postfind(String dong) 
@@ -156,7 +200,9 @@ public class ZipcodeDAO {
 			String sql = "SELECT * FROM zipcode "
 					+"WHERE dong LIKE '%'||?||'%'"; // preparedStatement : ?
 			ps=conn.prepareStatement(sql);
-			ps.setString(1, dong);
+
+			// sql비워뒀던 ? 부분에 값 집어넣어주는 과정
+                        ps.setString(1, dong);
 
 			// SQL문장 실행
 			ResultSet rs= ps.executeQuery();
@@ -172,53 +218,67 @@ public class ZipcodeDAO {
 	}
 ```
 
+- 쿼리 작성
+```java
+// SQL문장 작성
+String sql = "SELECT * FROM zipcode WHERE dong LIKE '%'||?||'%'";
+```
+
+  - SQL문장 작성 시 띄어쓰기에 주의해야함
+    - 대문자 나오면 띄어쓰기
+    - ```String sql = "SELECT * FROM zipcode WHERE dong LIKE '%'||?||'%'";```
+    - [LIKE뒷부분이 이해안가면?](https://github.com/haenyilee/Oracle_Basic/wiki/Oracle_SQL%EC%96%B8%EC%96%B4_DML_SELECT#where_%EC%97%B0%EC%82%B0%EC%9E%90--like--%EC%9C%A0%EC%82%AC%EB%AC%B8%EC%9E%90%EC%97%B4-%EC%B0%BE%EA%B8%B0)
+
+- 작성한 쿼리문장 conn에 담아주기
+```java
+ps=conn.prepareStatement(sql);
+```
+
+- 쿼리문장에서 비워둔 ```?```에 값 넣어주기
+```java
+ps.setString(1, dong);
+```
+    - 1은 ```LIKE '%'||?||'%'```에서 첫번째 물음표를 의미함
+    - ```?```자리에 ```private String dong;```을 넣어준다는 의미임
+
+- 실행요청 & 처리결과 리턴
+```java
+ResultSet rs= ps.executeQuery();
+``` 
+    - [executeQuery : SQL의 수행메소드](https://codedragon.tistory.com/5961)
+    - ResultSet은 각 줄을 컬럼마다 한칸씩 저장해두는 클래스임(참조변수(데이터형)로 이해하면됨)
+    - 그래서 rs는 오라클 데이터가 한줄씩 담겨있는 메모리라고 볼 수 있음
+    - 이 문장이 수행되기 전(값 채우기 전)까지는 오라클 문법 사용, 이후부터는 자바문법 사용
+
+
+
 
 - 데이터 한줄씩 읽기
-  - next()
+```java
+while(rs.next())
+{
+}
+```
+- next()
     - 오라클은 한줄 다 찾으면 그 row끝부분에 커서가 위치하게됨
     - 다음 row를 찾기 위해서는 커서가 그 다음줄 맨앞으로 옮겨져야함
     - next함수는 한줄 다 찾고 끝부분에 남겨진 커서를, 담줄 첨으로 움직여주는 역할을 함
     - 마지막 줄에서는 다음줄이 없어서 next()함수의 값이 false가 되므로 while문을 빠져나가 종료하게 됨
-```java
-// 우편번호 찾기
-	public ArrayList<ZipcodeVO> postfind(String dong) 
-        // 찾아질 데이터 갯수가 몇개인지 모르니까 배열 못씀 => 가변형인 ArrayList사용
 
-	{
-		ArrayList<ZipcodeVO> list=new ArrayList<ZipcodeVO>(); 
-		
-		try {
-			// 연결
-			getConnection();
-
-			// SQL문장 전송
-			// SQL문장 실행
-
-		} catch (Exception e) {
-			System.out.println(e.getMessage());
-		}
-		finally {
-			// 닫기
-			disConnection();
-		}
-		return list;
-	}
-```
+- 각 row마다 메모리 할당
 ```java
 while(rs.next())
 {
+	ZipcodeVO vo = new ZipcodeVO();
 }
 ```
-
-- new생성자를 사용한 이유
   - 검색 결과 갯수만큼 메모리 주소를 지정해줘야 하니까 new를 통해 메모리 주소 생성
   - 검색한 결과가 3개라면, 3개의 값을 저장해야 하니까 new 3번 시행해야함
-```java
-while(rs.next())
-{
-    ZipcodeVO vo = new ZipcodeVO();
-}
-```
+  - 만약 클래스 생성 안했다면 메모리 저장공간 하나만 생김
+  - 메모리 공간 하나에 while문이 돌아가게 되면 이전 값은 날라가고 새로 저장한 값만 남음
+  - while문 다 돌고나서 마지막 값밖에 메모리에 남아있지 않게됨
+  - 이 문제를 해결하기 위해서 Class를 만들어서 new를 통해 한 번씩 메모리 공간 만들어서 값을 넣어주는 것임
+
 
 - 배열에 값 넣어주기
 ```java
@@ -237,6 +297,8 @@ while(rs.next())
     list.add(vo);
 }
 ```
+
+
 
 
 # PostMain
