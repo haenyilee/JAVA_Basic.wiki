@@ -345,20 +345,64 @@ public class MusicDAO {
 ## 2.3.4 실행
 - 롤백안되니까 순서 잘 보고 저장하기
 
-# MusicMain.java
+# [MusicMain 클래스] - [main 메서드]
 ## 1. MusicDAO 호출
 MusicDAO dao = new MusicDAO();
 
 ## 2. MusicVO vo에 값 넣어주기
+```java
+public class MusicMain {
+
+	public static void main(String[] args) {
+		MusicDAO dao = new MusicDAO();
+
+        		// 이부분에 지니뮤직 사이트에서 페이지 소스읽어서 값 읽오는 과정들 생략함(상동)
+
+        			MusicVO vo = new MusicVO();
+        			vo.setMno(k);
+        			vo.setTitle(title.get(j).text());
+        			vo.setSinger(singer.get(j).text());
+        			vo.setAlbum(album.get(j).text());
+        			vo.setPoster(poster.get(j).attr("src"));
+        			vo.setState(state);
+        			vo.setIdcrement(Integer.parseInt(idcrement));
+        			vo.setKey(youtubeKeyData(title.get(j).text()));
+        				
+        			dao.musicInsert(vo); // 한줄씩 올라가게
+        			
+        			Thread.sleep(100);
+
+        			k++;// 순위값
+
+
+	}
+	public static String youtubeKeyData(String title)
+	{
+		// 상세과정 생략(상동)
+	}
+}
+```
 
 - 정수는 정수로 변환해서 넣어주기
 - 동영상은 youtubeKeyData(String title)함수에서 출력한 내용이 그대로 들어가게 
 
 
-# Run SQL Command Line
+# Run SQL Command Line / Oracle SQL Developer
 - 오라클에는 저장한 순서대로 데이터가 들어가기 때문에 ```ORDER BY mno```를 통해서 순위대로 정렬시켜서 값을 가져와야함
-SQL> SELECT mno,title FROM genie_music ORDER BY mno;
+```SELECT mno,title FROM genie_music ORDER BY mno;```
 
 - 정렬 안한 상태로 데이터 출력하면 순서가 뒤죽박죽인 것을 알 수 있음
-SQL> SELECT title FROM genie_music;
+```SELECT title FROM genie_music;```
 
+- 싹쓰리의 곡들만 찾기
+```SELECT * FROM genie_music WHERE singer LIKE '%싹쓰리%';```
+
+# 빈 메모장
+다른이름으로 저장
+유니코드로 저장인가?
+a.html
+
+<iframe src="http://youtube.com/embed/ESKfHHtiSjs"></iframe>
+
+- 크기조절
+<iframe src="http://youtube.com/embed/ESKfHHtiSjs" width=500 height=500></iframe>
