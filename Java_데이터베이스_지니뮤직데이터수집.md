@@ -146,6 +146,7 @@ public class MusicMain {
 ```
 
 ## 3. html에서 각 컬럼요소 추출하기
+- html 태그 별로 구분해서 값 넣기
 ```java
 public class MusicMain {
 
@@ -155,12 +156,11 @@ public class MusicMain {
 			for(int i=1;i<=4;i++)
 			{
 				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
-				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
 				Elements title=doc.select("td.info a.title");
-        		Elements singer=doc.select("td.info a.artist");
-        		Elements album=doc.select("td.info a.albumtitle");
-        		Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
-        		Elements temp=doc.select("span.rank");
+        			Elements singer=doc.select("td.info a.artist");
+        			Elements album=doc.select("td.info a.albumtitle");
+        			Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        			Elements temp=doc.select("span.rank");
 			}
 		} catch (Exception e) {			
 		}
@@ -168,7 +168,7 @@ public class MusicMain {
 }
 ```
 
-## 4. html에서 추출한 내용 데이터 갯수만큼 for문 돌려주기
+- element 갯수만큼 for문 돌려주기
 ```java
 public class MusicMain {
 
@@ -180,10 +180,10 @@ public class MusicMain {
 				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
 				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
 				Elements title=doc.select("td.info a.title");
-        		Elements singer=doc.select("td.info a.artist");
-        		Elements album=doc.select("td.info a.albumtitle");
-        		Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
-        		Elements temp=doc.select("span.rank");
+        			Elements singer=doc.select("td.info a.artist");
+        			Elements album=doc.select("td.info a.albumtitle");
+        			Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        			Elements temp=doc.select("span.rank");
 
         		for(int j=0;j<title.size();j++)
         		{
@@ -197,12 +197,174 @@ public class MusicMain {
 ```
 
 
-## 4. MusicVO 각 요소에 파싱해온 요소들 넣어주기
+- 파싱해온 요소들 잘 들어갔는지 확인하기
+```java
+public class MusicMain {
 
-- 상태는 유지,NEW,(상승,하강)에 따라 값이 달라지기때문에 결과값 나눠주기
-  - 유지일때는 유지
-  - 상승,하강일때는 공백?
+	public static void main(String[] args) {
+	
+		try {
+			for(int i=1;i<=4;i++)
+			{
+				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
+				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
+				Elements title=doc.select("td.info a.title");
+        			Elements singer=doc.select("td.info a.artist");
+        			Elements album=doc.select("td.info a.albumtitle");
+        			Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        			Elements temp=doc.select("span.rank");
+
+        		for(int j=0;j<title.size();j++)
+        		{
+        			// html 정보 잘 긁혔는지 확인용
+        			System.out.println("순위:"+k);
+        			System.out.println("노래명:"+title.get(j).text());
+        			System.out.println("가수명:"+singer.get(j).text());
+        			System.out.println("앨범명:"+album.get(j).text());
+        			System.out.println("포스터:"+poster.get(j).attr("src"));
+        			System.out.println("상태등폭:"+temp.get(j).text());
+        		}
+
+			}
+		} catch (Exception e) {			
+		}
+	}
+}
+```
+
+- temp에는 상태와 등락폭이 붙어서 출력되기 때문에 idcrement와 state 변수로 나눠서 데이터를 가공해줘야함
+  - 유지, new일때는 등폭값이 0임
+```java
+public class MusicMain {
+
+	public static void main(String[] args) {
+	
+		try {
+			for(int i=1;i<=4;i++)
+			{
+				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
+				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
+				Elements title=doc.select("td.info a.title");
+        			Elements singer=doc.select("td.info a.artist");
+        			Elements album=doc.select("td.info a.albumtitle");
+        			Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        			Elements temp=doc.select("span.rank");
+
+        		for(int j=0;j<title.size();j++)
+        		{
+        			// html 정보 잘 긁혔는지 확인용
+        			System.out.println("순위:"+k);
+        			System.out.println("노래명:"+title.get(j).text());
+        			System.out.println("가수명:"+singer.get(j).text());
+        			System.out.println("앨범명:"+album.get(j).text());
+        			System.out.println("포스터:"+poster.get(j).attr("src"));
+        			// System.out.println("상태등폭:"+temp.get(j).text());
+
+        			// 상태등폭이 붙어서 출력되니까 각 값을 잘라주기
+        			String str=temp.get(j).text();
+        			String idcrement="";
+        			String state="";
+        			if(str.equals("유지"))
+        			{
+        				idcrement="0";
+        				state="유지";
+        			}
+        			else if(str.equals("new"))
+        			{
+        				idcrement="0";
+        				state="new";
+        			}
+        			else
+        			{
+        				// 숫자빼고 다 지워라 => 숫자값만 가져오기
+        				// 한글빼고 다 지워라 => 한글값만 가져오기
+
+        			}
+        			System.out.println("상태:"+state);
+        			System.out.println("등폭:"+idcrement);
+        			// System.out.println("동영상키 :"+youtubeKeyData(title.get(j).text()));
+        			System.out.println("-------------------------------");
+        		}
+
+			}
+		} catch (Exception e) {			
+		}
+	}
+}
+```
+
+
+- 상승,하강일때 등폭값의 자릿수가 달라지기때문에 결과값 replaceall 활용해서 나눠주기
   - [[Java] 문자열 치환(Replace) 사용법 & 예제](https://coding-factory.tistory.com/128)
+    - 숫자는 일의 자리, 십의 자리, 백의 자리에 따라 자릿수가 달라지기 때문에 ```substring```활용이 불가함
+  - 자주 쓰이는 패턴[출처](https://highcode.tistory.com/6)
+1) 숫자만 : ^[0-9]*$
+2) 영문자만 : ^[a-zA-Z]*$
+3) 한글만 : ^[가-힣]*$
+
+```java
+public class MusicMain {
+
+	public static void main(String[] args) {
+	
+		try {
+			for(int i=1;i<=4;i++)
+			{
+				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
+				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
+				Elements title=doc.select("td.info a.title");
+        			Elements singer=doc.select("td.info a.artist");
+        			Elements album=doc.select("td.info a.albumtitle");
+        			Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        			Elements temp=doc.select("span.rank");
+
+        		for(int j=0;j<title.size();j++)
+        		{
+        			// html 정보 잘 긁혔는지 확인용
+        			System.out.println("순위:"+k);
+        			System.out.println("노래명:"+title.get(j).text());
+        			System.out.println("가수명:"+singer.get(j).text());
+        			System.out.println("앨범명:"+album.get(j).text());
+        			System.out.println("포스터:"+poster.get(j).attr("src"));
+        			// System.out.println("상태등폭:"+temp.get(j).text());
+
+        			// 상태등폭이 붙어서 출력되니까 각 값을 잘라주기
+        			String str=temp.get(j).text();
+        			String idcrement="";
+        			String state="";
+        			if(str.equals("유지"))
+        			{
+        				idcrement="0";
+        				state="유지";
+        			}
+        			else if(str.equals("new"))
+        			{
+        				idcrement="0";
+        				state="new";
+        			}
+        			else
+        			{
+        				// 숫자빼고 다 지워라 => 숫자값만 가져오기
+        				idcrement=str.replaceAll("[^0-9]", "");
+        				// 한글빼고 다 지워라 => 한글값만 가져오기
+        				state=str.replaceAll("[^가-힣]", "");
+
+        			}
+        			System.out.println("상태:"+state);
+        			System.out.println("등폭:"+idcrement);
+        			// System.out.println("동영상키 :"+youtubeKeyData(title.get(j).text()));
+        			System.out.println("-------------------------------");
+        		}
+
+			}
+		} catch (Exception e) {			
+		}
+	}
+}
+```
+
+
+
 
 
 ## 5. 유튜브에서 음악 뮤직비디오 영상 키값 가져오기
