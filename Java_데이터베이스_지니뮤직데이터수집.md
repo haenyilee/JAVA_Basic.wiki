@@ -6,7 +6,7 @@
 # MusicVO.java
 > 패키지 : com.sist.dao
 
-## 1. 컬럼명 확인해서 변수 선언
+## 1. 컬럼명 확인해서 변수?객체? 선언
 ```java
 package com.sist.dao;
 
@@ -24,7 +24,7 @@ public class MusicVO {
 
 ```
 
-## 2. GETTER/SETTER만들기
+## 2. GETTER/SETTER만들기(캡슐화)
 ```java
 public class MusicVO {
 
@@ -90,6 +90,8 @@ public class MusicVO {
 
 # MusicMain.java
 ## 1. 예외처리
+- jsoup의 connect기능 사용하려면 예외처리 필수임
+
 ```java
 public class MusicMain {
 
@@ -168,7 +170,7 @@ public class MusicMain {
 }
 ```
 
-- element 갯수만큼 for문 돌려주기
+## 3.1 element 갯수만큼 for문 돌려주기
 ```java
 public class MusicMain {
 
@@ -178,7 +180,6 @@ public class MusicMain {
 			for(int i=1;i<=4;i++)
 			{
 				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
-				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
 				Elements title=doc.select("td.info a.title");
         			Elements singer=doc.select("td.info a.artist");
         			Elements album=doc.select("td.info a.albumtitle");
@@ -197,7 +198,7 @@ public class MusicMain {
 ```
 
 
-- 파싱해온 요소들 잘 들어갔는지 확인하기
+## 3.2 파싱해온 요소들 잘 들어갔는지 확인하기
 ```java
 public class MusicMain {
 
@@ -207,7 +208,6 @@ public class MusicMain {
 			for(int i=1;i<=4;i++)
 			{
 				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
-				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
 				Elements title=doc.select("td.info a.title");
         			Elements singer=doc.select("td.info a.artist");
         			Elements album=doc.select("td.info a.albumtitle");
@@ -232,7 +232,7 @@ public class MusicMain {
 }
 ```
 
-- temp데이터 가공하기(유지,new)
+## 3.3 temp데이터 가공하기 : 유지,new
   - temp에는 상태와 등락폭이 붙어서 출력되기 때문에 idcrement와 state 변수로 나눠서 데이터를 가공해줘야함
   - 유지, new일때는 등폭값이 0임
 ```java
@@ -295,16 +295,15 @@ public class MusicMain {
 ```
 
 
-- temp데이터 가공하기(상승,하강)
-  - 상승,하강일때 등폭값의 자릿수가 달라지기때문에 결과값 replaceall 활용해서 나눠주기
-  - [[Java] 문자열 치환(Replace) 사용법 & 예제](https://coding-factory.tistory.com/128)
-    - 숫자는 일의 자리, 십의 자리, 백의 자리에 따라 자릿수가 달라지기 때문에 ```substring```활용이 불가함
-  - 자주 쓰이는 패턴[출처](https://highcode.tistory.com/6)
-```
-1) 숫자만 : ^[0-9]*$
-2) 영문자만 : ^[a-zA-Z]*$
-3) 한글만 : ^[가-힣]*$
-```
+## 3.4 temp데이터 가공하기 : 상승,하강
+- 상승,하강일때 등폭값의 자릿수가 달라지기때문에 결과값 replaceall 활용해서 나눠주기
+- [[Java] 문자열 치환(Replace) 사용법 & 예제](https://coding-factory.tistory.com/128)
+  - 숫자는 일의 자리, 십의 자리, 백의 자리에 따라 자릿수가 달라지기 때문에 ```substring```활용이 불가함
+- 자주 쓰이는 정규식 패턴 [출처](https://highcode.tistory.com/6)
+  - 숫자만 : ^[0-9]*$
+  - 영문자만 : ^[a-zA-Z]*$
+  - 한글만 : ^[가-힣]*$
+
 
 ```java
 public class MusicMain {
@@ -348,9 +347,9 @@ public class MusicMain {
         			}
         			else
         			{
-        				// 숫자빼고 다 지워라 => 숫자값만 가져오기
+        				// 숫자빼고 다 지워라 = 숫자값만 가져오기
         				idcrement=str.replaceAll("[^0-9]", "");
-        				// 한글빼고 다 지워라 => 한글값만 가져오기
+        				// 한글빼고 다 지워라 = 한글값만 가져오기
         				state=str.replaceAll("[^가-힣]", "");
 
         			}
@@ -387,7 +386,7 @@ public class MusicMain {
 
 ## 4.1 youtubeKeyData 메소드 만들기
 - 변수는 위에서 추출해온 음악 제목 title로 넣기
-- 영상 키값은 key라는 변수에 넣어줄 것임
+- 영상 키값은 key라는 변수?객체?에 넣어줄 것임
 - 고로 반환값은 key임
 
 ```
@@ -430,8 +429,8 @@ public class MusicMain {
 ```
 
 - 유튜브에서 제목(title) 검색하면 나오는 사이트와 연결
-  - 연결할 주소가 https://www.youtube.com/results?search_query=[title]임
-  - [title]부분에 나오는 값들이 각 음악마다 달라지므로 지니뮤직에서 추출한 제목을 넣어줘야함
+  - 연결할 주소가 https://www.youtube.com/results?search_query=다시+여름+바닷가 
+  - ```=``` 뒷부분에 나오는 값들이 각 음악마다 달라지므로 지니뮤직에서 추출했던 제목을 넣어줘야함
 
 ```
 public class MusicMain {
@@ -453,15 +452,14 @@ public class MusicMain {
 ```
 
 ## 4.3 영상 검색한 페이지소스에서 키값 추출하기
-```
 1. 자바에서 정규식을 사용하기 위해서는 Pattern, Matcher 클래스 객체가 필요합니다. 
 2. 문자열로 정의한 정규 표현식을 Pattern 객체로 만들기 위해 Pattern 클래스의 compile() 메소드를 사용합니다. 
-3. 컴파일된 패턴은 Matcher 객체를 만드는 데 사용되며, Matcher객체는 임의의 입력 문자열이 패턴에 부합되는지 여부를 판가름하는 기능을 가지고 있습니다. 
+3. 컴파일된 패턴은 Matcher 객체를 만드는 데 사용되며,  
+   Matcher객체는 임의의 입력 문자열이 패턴에 부합되는지 여부를 판가름하는 기능을 가지고 있습니다. 
 4. Pattern 객체들은 비상태 유지 객체들이기 때문에 여러 개의 Matcher 객체들이 공유할 수 있습니다.
-```
 
 
-- 페이지 소스에서 키값 추출하는 정규식을 패턴으로 만들기
+## 4.3.1 페이지 소스에서 키값 추출하는 정규식을 패턴으로 만들기
 
   - 문자열로 정의한 정규 표현식을 Pattern 객체로 만들기 위해서는?
     - Pattern 클래스의 compile() 메소드를 사용해야함
@@ -492,7 +490,7 @@ public class MusicMain {
 ```
 
 
-- 문자열로 정의한 정규식 만들기
+## 4.3.2 문자열로 정의한 정규식 만들기
   - 소스 내에서 ```/watch?v=``` 뒤에 붙는 동영상 키값만 가져오는 정규식을 만들 것임
     - ```\\?``` : ```?```는 이미 사용중인 기호라서 앞에 \\을 붙여줘야함
     - ```[^가-힇]``` : 한글제외하고 다 가져와라
@@ -521,7 +519,7 @@ public class MusicMain {
 ```
 
 
-- 패턴을 doc와 매치시키기
+## 4.3.3 패턴을 doc와 매치시키기
   - Pattern클래스의 메서드인 matcher를 이용해서 패턴을 doc와 매치시키기
   - Matcher객체 m은 임의의 입력 문자열이 패턴에 부합되는지 여부를 판가름하는 기능을 가짐
 ```java
@@ -550,7 +548,7 @@ public class MusicMain {
 ```
 
 
-- find()와 group()을 통해 패턴에 맞는 값 1개씩 찾아내기
+## 4.3.4 find()와 group()을 통해 패턴에 맞는 값 1개씩 찾아내기
 
   - Pattern에 compile로 정규식(regEx)을 담고, Matcher에 타겟 스트링을 담고나서,
   - Matcher의 find() 함수를 쓰면 1번째 값을 찾아내고, true 혹은 false를 반환한다.
@@ -592,10 +590,11 @@ public class MusicMain {
 ```
 
 
-- 노래 제목 검색하면 나오는 첫번째 동영상의 키값만 가져오기
+## 4.3.5 노래 제목 검색하면 나오는 첫번째 동영상의 키값만 가져오기
   - m.group()을 확인해보면 아래 값을 읽어온다는 것을 알 수 있음
 ```
-/watch?v=ESKfHHtiSjs","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint":{"videoId":"ESKfHHtiSjs"}},"badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_SIMPLE","label":"
+/watch?v=ESKfHHtiSjs","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint": 
+{"videoId":"ESKfHHtiSjs"}},"badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_SIMPLE","label":"
 ```
   - 따라서 substring기능을 통해서 ```=``` 뒷부분부터 ```"```까지만 잘라와야 동영상 키값을 얻을 수 있음
     - substring의 시작 : ```str.indexOf("=")+1```
