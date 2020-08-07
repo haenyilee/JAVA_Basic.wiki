@@ -232,7 +232,8 @@ public class MusicMain {
 }
 ```
 
-- temp에는 상태와 등락폭이 붙어서 출력되기 때문에 idcrement와 state 변수로 나눠서 데이터를 가공해줘야함
+- temp데이터 가공하기(유지,new)
+  - temp에는 상태와 등락폭이 붙어서 출력되기 때문에 idcrement와 state 변수로 나눠서 데이터를 가공해줘야함
   - 유지, new일때는 등폭값이 0임
 ```java
 public class MusicMain {
@@ -294,13 +295,16 @@ public class MusicMain {
 ```
 
 
-- 상승,하강일때 등폭값의 자릿수가 달라지기때문에 결과값 replaceall 활용해서 나눠주기
+- temp데이터 가공하기(상승,하강)
+  - 상승,하강일때 등폭값의 자릿수가 달라지기때문에 결과값 replaceall 활용해서 나눠주기
   - [[Java] 문자열 치환(Replace) 사용법 & 예제](https://coding-factory.tistory.com/128)
     - 숫자는 일의 자리, 십의 자리, 백의 자리에 따라 자릿수가 달라지기 때문에 ```substring```활용이 불가함
   - 자주 쓰이는 패턴[출처](https://highcode.tistory.com/6)
+```
 1) 숫자만 : ^[0-9]*$
 2) 영문자만 : ^[a-zA-Z]*$
 3) 한글만 : ^[가-힣]*$
+```
 
 ```java
 public class MusicMain {
@@ -367,35 +371,275 @@ public class MusicMain {
 
 
 
-## 5. 유튜브에서 음악 뮤직비디오 영상 키값 가져오기
-- 예외처리
+## 4. 유튜브에서 음악 뮤직비디오 영상 키값 가져오기
+- 유튜브에서 음악제목 검색하면 가장 처음 나오는 동영상의 키값을 가져오는 메소드임
+```
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	// 유튜브 키값 가져오는 메소드 생성
+		// 유튜브 웹사이트 연결
+		// 영상 검색하면 나오는 첫 영상의 키값 추출하기
+}
+```
 
-- 유튜브에서 음악 제목(title) 검색한 사이트 소스를 불러오도록 긁어오기
 
-[[Java] 자바 정규 표현식 (Pattern, Matcher) 사용법 & 예제](https://coding-factory.tistory.com/529)
+## 4.1 youtubeKeyData 메소드 만들기
+- 변수는 위에서 추출해온 음악 제목 title로 넣기
+- 영상 키값은 key라는 변수에 넣어줄 것임
+- 고로 반환값은 key임
 
-- 소스 내에서 ```/watch?v=``` 뒤에 붙는 동영상 키값만 가져오기
-  - ```?```는 이미 사용중인 기호라서 ```\\?```로 바꿔줘야함
-  - 찾을 문자열 가져오는 클래스 : Patter > java.util.regex
-  - [^가-힇] : 한글제외하고 다 가져와라
-  - + : 글자수제한없이 가져와라
+```
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
 
-- Matcher m 뭐한거지
-  - java.util.regex.Matcher
-  - Matcher m = p.matcher(doc.toString());
-  - p.substring(m.start(), m.end())과 같은 기능임
+	// 유튜브 키값 가져오는 메소드
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		return key;
+	}
 
-- while문 돌려서 유튜브에서 제목 검색하면 나오는 페이지 다 가져오기
-- 검색하면 
+}
+```
+
+
+## 4.2 유튜브 웹사이트 연결하기
+- Jsoup.connect를 사용하려면 예외처리 필수임
+  - 상세 : Connection org.jsoup.Jsoup.connect(String url)
+
+```
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+		    // 유튜브 검색페이지와 커넥트
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+
+}
+```
+
+- 유튜브에서 제목(title) 검색하면 나오는 사이트와 연결
+  - 연결할 주소가 https://www.youtube.com/results?search_query=[title]임
+  - [title]부분에 나오는 값들이 각 음악마다 달라지므로 지니뮤직에서 추출한 제목을 넣어줘야함
+
+```
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();			
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+
+}
+```
+
+## 4.3 영상 검색한 페이지소스에서 키값 추출하기
+```
+1. 자바에서 정규식을 사용하기 위해서는 Pattern, Matcher 클래스 객체가 필요합니다. 
+2. 문자열로 정의한 정규 표현식을 Pattern 객체로 만들기 위해 Pattern 클래스의 compile() 메소드를 사용합니다. 
+3. 컴파일된 패턴은 Matcher 객체를 만드는 데 사용되며, Matcher객체는 임의의 입력 문자열이 패턴에 부합되는지 여부를 판가름하는 기능을 가지고 있습니다. 
+4. Pattern 객체들은 비상태 유지 객체들이기 때문에 여러 개의 Matcher 객체들이 공유할 수 있습니다.
+```
+
+
+- 페이지 소스에서 키값 추출하는 정규식을 패턴으로 만들기
+
+  - 문자열로 정의한 정규 표현식을 Pattern 객체로 만들기 위해서는?
+    - Pattern 클래스의 compile() 메소드를 사용해야함
+    - compile은 Pattern 클래스 주요 메서드임
+    - compile(String regex) : 주어진 정규표현식으로부터 패턴을 만든다.
+
+```java
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();
+			
+			// 정규표현식을 패턴으로 만들기
+			Pattern p = Pattern.compile(String regex);
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+
+}
+```
+
+
+- 문자열로 정의한 정규식 만들기
+  - 소스 내에서 ```/watch?v=``` 뒤에 붙는 동영상 키값만 가져오는 정규식을 만들 것임
+    - ```\\?``` : ```?```는 이미 사용중인 기호라서 앞에 \\을 붙여줘야함
+    - ```[^가-힇]``` : 한글제외하고 다 가져와라
+    - ```+``` : 글자수제한없이 가져와라
+```java
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();
+			
+			// 정규표현식을 패턴으로 만들기
+			Pattern p = Pattern.compile("/watch\\?v=[^가-힇]+");
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+
+}
+```
+
+
+- 패턴을 doc와 매치시키기
+  - Pattern클래스의 메서드인 matcher를 이용해서 패턴을 doc와 매치시키기
+  - Matcher객체 m은 임의의 입력 문자열이 패턴에 부합되는지 여부를 판가름하는 기능을 가짐
+```java
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();
+			
+			// 정규표현식을 패턴으로 만들기
+			Pattern p = Pattern.compile("/watch\\?v=[^가-힇]+");
+			// 패턴을 doc와 매치시킨다.
+			Matcher m = p.matcher(doc.toString());
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+
+}
+```
+
+
+- find()와 group()을 통해 패턴에 맞는 값 1개씩 찾아내기
+
+  - Pattern에 compile로 정규식(regEx)을 담고, Matcher에 타겟 스트링을 담고나서,
+  - Matcher의 find() 함수를 쓰면 1번째 값을 찾아내고, true 혹은 false를 반환한다.
+  - group() 을 쓰면 방금 find()함수를 통해 찾은 1번째 스트링이 튀어나온다.
+  - 다시 find()를 쓰면 2번째 값을 찾고, group()을 쓰면 2번째 값이 튀어나오고... 이런 식이다.
+  - 따라서 while문을 사용해 find()가 false가 될 때까지 루프를 돌려야 전체 값을 읽어올 수 있다.
+
+```java
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();
+			
+			// 정규표현식을 패턴으로 만들기
+			Pattern p = Pattern.compile("/watch\\?v=[^가-힇]+");
+			// 패턴을 doc와 매치시킨다.
+			Matcher m = p.matcher(doc.toString());
+
+			// 패턴에 맞는 값이 있으면 그 값을 추출해서 key객체에 담아주기
+			while(m.find())
+			{
+				String str=m.group();
+				key=str;
+				break;
+			}
+
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+}
+```
+
+
+- 노래 제목 검색하면 나오는 첫번째 동영상의 키값만 가져오기
+  - m.group()을 확인해보면 아래 값을 읽어온다는 것을 알 수 있음
 ```
 /watch?v=ESKfHHtiSjs","webPageType":"WEB_PAGE_TYPE_WATCH","rootVe":3832}},"watchEndpoint":{"videoId":"ESKfHHtiSjs"}},"badges":[{"metadataBadgeRenderer":{"style":"BADGE_STYLE_TYPE_SIMPLE","label":"
 ```
-이런 형식 애들이 여러개 출력됨
-- 이때 ```=```부터 ```"````사이에 있는 문자만( ```ESKfHHtiSjs``` ) 추출해줘야 동영상 키값임
+  - 따라서 substring기능을 통해서 ```=``` 뒷부분부터 ```"```까지만 잘라와야 동영상 키값을 얻을 수 있음
+    - substring의 시작 : ```str.indexOf("=")+1```
+    - substring의 끝 : ```str.indexOf("\"")```
+
+```java
+public class MusicMain {
+	public static void main(String[] args) {        
+	}
+	
+	public static String youtubeKeyData(String title)
+	{
+		String key="";
+		try {
+			Document doc = Jsoup.connect("https://www.youtube.com/results?search_query="+title).get();
+			
+			// 정규표현식을 패턴으로 만들기
+			Pattern p = Pattern.compile("/watch\\?v=[^가-힇]+");
+			// 패턴을 doc와 매치시킨다.
+			Matcher m = p.matcher(doc.toString());
+
+			// 패턴에 맞는 값이 있으면 그 값을 추출해서 key객체에 담아주기
+			while(m.find())
+			{
+				String str=m.group();
+				// System.out.println(m.group());
+				str=str.substring(str.indexOf("=")+1,str.indexOf("\""));
+
+				key=str;
+				break;
+			}
+
+
+		} catch (Exception e) {
+			System.out.println(e.getMessage());
+		}
+		return key;
+	}
+}
+```
+
 
 
 # MusicDAO
->/20200807-데이터베이스수집(지니뮤직)/src/com/sist/dao/MusicDAO.java
 
 ## 0. 개요
 ```java
