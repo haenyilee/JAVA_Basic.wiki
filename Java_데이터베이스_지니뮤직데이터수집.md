@@ -168,8 +168,33 @@ public class MusicMain {
 }
 ```
 
-## 3.2 순위는 파싱하지 않고 1씩 증가시켜주기
+## 4. html에서 추출한 내용 데이터 갯수만큼 for문 돌려주기
+```java
+public class MusicMain {
 
+	public static void main(String[] args) {
+	
+		try {
+			for(int i=1;i<=4;i++)
+			{
+				Document doc = Jsoup.connect("https://www.genie.co.kr/chart/top200?ditc=D&ymd=20200807&hh=09&rtm=Y&pg="+i).get();
+				// 소스 잘 읽혔나 확인용 : System.out.println(doc);
+				Elements title=doc.select("td.info a.title");
+        		Elements singer=doc.select("td.info a.artist");
+        		Elements album=doc.select("td.info a.albumtitle");
+        		Elements poster=doc.select("a.cover img");  // <>안에 있는 정보
+        		Elements temp=doc.select("span.rank");
+
+        		for(int j=0;j<title.size();j++)
+        		{
+        		}
+
+			}
+		} catch (Exception e) {			
+		}
+	}
+}
+```
 
 
 ## 4. MusicVO 각 요소에 파싱해온 요소들 넣어주기
